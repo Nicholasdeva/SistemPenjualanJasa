@@ -5,6 +5,8 @@
 @php
     $order = $dispute->order;
     $service = $order?->servicePackage?->service;
+    $messages = $order?->messages->sortBy('id') ?? collect();
+    $deliveries = $messages->where('is_delivery', true)->reverse();
 @endphp
 
 @section('content')
@@ -22,6 +24,51 @@
             </div>
             <div class="card-body">
                 <p class="mb-0" style="white-space: pre-line;">{{ $dispute->reason }}</p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-white py-3">
+                <h2 class="h6 fw-semibold mb-0">File hasil kerja</h2>
+            </div>
+            <div class="list-group list-group-flush">
+                @forelse ($deliveries as $delivery)
+                    <div class="list-group-item">
+                        <div class="small text-secondary">{{ $delivery->created_at?->format('d M Y, H:i') }}</div>
+                        <div style="white-space: pre-line;">{{ $delivery->displayMessage() }}</div>
+                        @if ($delivery->attachment_url)
+                            <a href="{{ route('workspace.attachment', [$order->id, $delivery->id]) }}" class="small">
+                                <i class="bi bi-download me-1"></i>{{ $delivery->attachmentName() }}
+                            </a>
+                        @endif
+                    </div>
+                @empty
+                    <div class="list-group-item small text-secondary">Penjual belum mengunggah hasil kerja.</div>
+                @endforelse
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-white py-3">
+                <h2 class="h6 fw-semibold mb-0">Riwayat chat</h2>
+            </div>
+            <div class="list-group list-group-flush overflow-auto" style="max-height: 400px;">
+                @forelse ($messages as $message)
+                    <div class="list-group-item">
+                        <div class="small text-secondary">
+                            <span class="fw-semibold">{{ $message->isSystemMessage() ? 'Sistem Escrow' : ($message->sender->name ?? 'Pengguna') }}</span>
+                            &middot; {{ $message->created_at?->format('d M Y, H:i') }}
+                        </div>
+                        <div style="white-space: pre-line;">{{ $message->displayMessage() }}</div>
+                        @if ($message->attachment_url)
+                            <a href="{{ route('workspace.attachment', [$order->id, $message->id]) }}" class="small">
+                                <i class="bi bi-paperclip me-1"></i>{{ $message->attachmentName() }}
+                            </a>
+                        @endif
+                    </div>
+                @empty
+                    <div class="list-group-item small text-secondary">Belum ada pesan.</div>
+                @endforelse
             </div>
         </div>
 

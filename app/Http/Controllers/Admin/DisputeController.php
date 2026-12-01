@@ -19,8 +19,7 @@ class DisputeController extends Controller
 
     public function show(Dispute $dispute)
     {
-        $dispute->load(['raiser', 'order.buyer', 'order.servicePackage.service.seller']);
-
+               $dispute->load(['raiser', 'order.buyer', 'order.servicePackage.service.seller', 'order.messages.sender']);
         return view('admin.disputes.show', compact('dispute'));
     }
 
