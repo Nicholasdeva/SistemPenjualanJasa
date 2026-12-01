@@ -50,6 +50,7 @@ class DisputeController extends Controller
                 // Nilai status mengikuti enum di migration.
                 $locked->status = $data['resolution'] === 'refund' ? 'resolved_buyer_refund' : 'resolved_seller_payout';
                 $locked->admin_decision = $data['admin_decision'] ?? null;
+                $locked->admin_id = auth()->id();
                 $locked->save();
             });
         } catch (DomainException $e) {

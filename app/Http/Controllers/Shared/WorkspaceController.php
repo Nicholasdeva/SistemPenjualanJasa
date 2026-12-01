@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Http\Requests\Workspace\DisputeRequest;
+use App\Models\Dispute;
 
 class WorkspaceController extends Controller
 {
@@ -424,24 +426,50 @@ class WorkspaceController extends Controller
     }
 
     /**
-     * Pengajuan sengketa (implementasi penuh Dispute Center & dana berada di Tahap 3 bagian Annis).
+     * Ajukan sengketa: catat sengketa, ubah status pesanan menjadi disputed (workspace baca-saja).
      */
-    public function openDispute(Request $request, Order $order): RedirectResponse
+    public function openDispute(DisputeRequest $request, Order $order): RedirectResponse
     {
         Gate::authorize('view', $order);
 
-        $request->validate([
-            'reason' => ['required', 'string', 'min:15', 'max:1000'],
-        ], [
-            'reason.required' => 'Alasan pengajuan sengketa wajib diisi.',
-            'reason.min'      => 'Alasan sengketa minimal 15 karakter.',
-        ]);
+        $reason = $request->validated('reason');
+        $userId = $request->user()->id;
 
-        if (!in_array($order->status, ['in_progress', 'delivered', 'revision'], true)) {
-            return back()->with('error', 'Sengketa hanya dapat diajukan untuk pesanan yang sedang berjalan.');
+        $created = DB::transaction(function () use ($order, $reason, $userId) {
+            $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if (!in_array($lockedOrder->status, ['in_progress', 'delivered', 'revision'], true)
+                || Dispute::where('order_id', $lockedOrder->id)->exists()) {
+                return false;
+            }
+
+            Dispute::create([
+                'order_id'  => $lockedOrder->id,
+                'raised_by' => $userId,
+                'reason'    => $reason,
+                'status'    => 'open',
+            ]);
+
+            $lockedOrder->status = 'disputed';
+            $lockedOrder->save();
+
+            WorkspaceMessage::create([
+                'order_id'       => $lockedOrder->id,
+                'sender_id'      => $userId,
+                'message'        => WorkspaceMessage::SYSTEM_PREFIX
+                    . 'Sengketa diajukan. Workspace menjadi baca-saja sampai admin memberi keputusan.',
+                'attachment_url' => null,
+                'is_delivery'    => false,
+            ]);
+
+            return true;
+        });
+
+        if (!$created) {
+            return back()->with('error', 'Sengketa hanya bisa diajukan satu kali, untuk pesanan yang sedang berjalan.');
         }
 
-        return back()->with('info', 'Formulir pengajuan sengketa sudah tervalidasi. Proses pencatatan & mediasi Dispute Center akan diaktifkan pada Tahap 3.');
+        return back()->with('status', 'Sengketa berhasil diajukan. Menunggu keputusan admin.');
     }
 
     private function isSeller(User $user, Order $order): bool
