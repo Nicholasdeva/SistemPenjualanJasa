@@ -10,7 +10,7 @@
 </div>
 
 <div class="row g-4">
-    {{-- Filter (fungsi filter disambungkan di Tahap 2) --}}
+    {{-- Filter katalog --}}
     <aside class="col-lg-3">
         <form action="{{ route('catalog') }}" method="GET" class="card">
             <div class="card-body">
@@ -33,19 +33,22 @@
                 </select>
 
                 <button type="submit" class="btn btn-primary w-100">Terapkan</button>
+                @if (request()->hasAny(['q', 'category', 'sort']))
+                    <a href="{{ route('catalog') }}" class="btn btn-link btn-sm w-100 mt-1 text-decoration-none">Hapus filter</a>
+                @endif
             </div>
         </form>
     </aside>
 
     <div class="col-lg-9">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="small text-secondary">{{ $services->count() }} jasa ditemukan</span>
+            <span class="small text-secondary">{{ $services->total() }} jasa ditemukan</span>
         </div>
 
         @if ($services->isEmpty())
             <x-empty-state
-                title="Belum ada jasa"
-                description="Belum ada jasa yang ditayangkan saat ini."
+                :title="request()->hasAny(['q', 'category']) ? 'Jasa tidak ditemukan' : 'Belum ada jasa'"
+                :description="request()->hasAny(['q', 'category']) ? 'Coba kata kunci lain atau hapus filter.' : 'Belum ada jasa yang ditayangkan saat ini.'"
                 icon="bi-inbox"
             />
         @else
@@ -56,6 +59,8 @@
                     </div>
                 @endforeach
             </div>
+
+            <div class="mt-4">{{ $services->links() }}</div>
         @endif
     </div>
 </div>

@@ -41,6 +41,10 @@
                         Belum ada ulasan
                     @endif
                     <span class="mx-2">·</span>oleh {{ $sellerName }}
+                    @if ($user && $user->role === 'buyer')
+                        <span class="mx-2">·</span>
+                        <a href="#" class="text-secondary" data-bs-toggle="modal" data-bs-target="#reportModal"><i class="bi bi-flag me-1"></i>Laporkan penjual</a>
+                    @endif
                 </div>
 
                 <h2 class="h6 fw-semibold">Deskripsi</h2>
@@ -165,4 +169,47 @@
         </div>
     </div>
 </div>
+
+@if ($user && $user->role === 'buyer')
+    <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" action="{{ route('buyer.reports.store', $service->seller_id) }}" class="modal-content">
+                @csrf
+                <div class="modal-header">
+                    <h2 class="modal-title h6 fw-bold">Laporkan {{ $sellerName }}</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-secondary">Laporan dibaca admin. Penjual tidak melihat siapa pelapornya.</p>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold" for="reportReason">Alasan</label>
+                        <select id="reportReason" name="reason" class="form-select @error('reason') is-invalid @enderror" required>
+                            <option value="" disabled @selected(! old('reason'))>Pilih alasan</option>
+                            @foreach (\App\Models\SellerReport::REASONS as $key => $label)
+                                <option value="{{ $key }}" @selected(old('reason') === $key)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        @error('reason')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold" for="reportDesc">Ceritakan masalahnya</label>
+                        <textarea id="reportDesc" name="description" rows="4" maxlength="1000" required
+                                  class="form-control @error('description') is-invalid @enderror"
+                                  placeholder="Minimal 20 karakter. Sebutkan nomor pesanan bila ada.">{{ old('description') }}</textarea>
+                        @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Kirim laporan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @if ($errors->has('reason') || $errors->has('description'))
+        @push('scripts')
+            <script>document.addEventListener('DOMContentLoaded', () => new bootstrap.Modal('#reportModal').show());</script>
+        @endpush
+    @endif
+@endif
 @endsection

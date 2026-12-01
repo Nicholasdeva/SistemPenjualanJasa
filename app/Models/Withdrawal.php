@@ -12,6 +12,7 @@ class Withdrawal extends Model
         'amount',
         'bank_account',
         'status', // pending | approved | rejected
+        'admin_id',
     ];
 
     protected function casts(): array
@@ -19,6 +20,11 @@ class Withdrawal extends Model
         return [
             'amount' => 'decimal:2',
         ];
+    }
+
+    public function admin(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'admin_id');
     }
 
     public function seller(): BelongsTo

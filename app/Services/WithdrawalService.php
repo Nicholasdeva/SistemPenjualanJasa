@@ -62,20 +62,20 @@ class WithdrawalService
     }
 
     /** Admin menyetujui: dana dianggap sudah ditransfer. Saldo sudah dipotong saat pengajuan. */
-    public function approve(Withdrawal $withdrawal): Withdrawal
+    public function approve(Withdrawal $withdrawal, ?User $admin = null): Withdrawal
     {
-        return DB::transaction(function () use ($withdrawal) {
+        return DB::transaction(function () use ($withdrawal, $admin) {
             $locked = $this->lockPending($withdrawal);
-            $locked->update(['status' => 'approved']);
+            $locked->update(['status' => 'approved', 'admin_id' => $admin?->id]);
 
             return $locked;
         });
     }
 
     /** Admin menolak: kembalikan nominal ke wallet penjual. */
-    public function reject(Withdrawal $withdrawal): Withdrawal
+    public function reject(Withdrawal $withdrawal, ?User $admin = null): Withdrawal
     {
-        return DB::transaction(function () use ($withdrawal) {
+        return DB::transaction(function () use ($withdrawal, $admin) {
             $locked = $this->lockPending($withdrawal);
 
             SellerProfile::where('user_id', $locked->seller_id)
@@ -83,7 +83,7 @@ class WithdrawalService
                 ->firstOrFail()
                 ->increment('wallet_balance', (float) $locked->amount);
 
-            $locked->update(['status' => 'rejected']);
+            $locked->update(['status' => 'rejected', 'admin_id' => $admin?->id]);
 
             return $locked;
         });

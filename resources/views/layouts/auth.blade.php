@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title') · {{ config('app.name', 'Marketplace Jasa') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <title>@yield('title') · MarketplaceJasa</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -21,9 +22,10 @@
             background: linear-gradient(180deg, rgba(15,23,42,.6) 0%, rgba(15,23,42,.1) 25%, rgba(15,23,42,.55) 55%, rgba(15,23,42,.92) 100%);
         }
         .auth-hero-inner { position: relative; z-index: 1; height: 100%; min-height: 0; padding: 2rem 3rem; display: flex; flex-direction: column; justify-content: space-between; }
-        .auth-brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; color: #fff; text-decoration: none; font-size: 1.15rem; }
-        .auth-brand img, .auth-brand-dark img { height: 42px; width: auto; }
-        .auth-brand img { background: #fff; border-radius: .6rem; padding: 3px 5px; }
+        .auth-brand { display: inline-flex; align-self: flex-start; align-items: center; gap: .6rem; text-decoration: none; font-size: 1.05rem; background: #fff; padding: .4rem 1rem .4rem .4rem; border-radius: 14px; box-shadow: 0 8px 24px -10px rgba(15, 23, 42, .45); }
+        .auth-brand img { height: 34px !important; border-radius: 9px; }
+        .auth-brand img, .auth-brand-dark img { height: 40px; width: auto; }
+        .auth-brand img, .auth-brand-dark img { border-radius: 10px; }
         .auth-brand-dark { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; color: #0f172a; text-decoration: none; }
         .auth-hero h2 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.35); font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
         .auth-points { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
@@ -32,10 +34,58 @@
             background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; backdrop-filter: blur(6px);
         }
         .auth-panel { background: #fff; }
-        .auth-form { width: 100%; max-width: 420px; }
-        .auth-form h1 { font-size: 1.8rem; letter-spacing: -.02em; }
-        .auth-form .form-control { padding: .7rem .95rem; border-radius: .75rem; }
-        .auth-form .btn-lg { border-radius: 999px; font-weight: 600; }
+        .auth-form { width: 100%; max-width: 400px; color: #0b0f19; }
+        .auth-head { margin-bottom: 2rem; }
+        .auth-head h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -.025em; margin: 0 0 .4rem; color: #0b0f19; }
+        .auth-head p { color: #64748b; margin: 0; }
+
+        .auth-form .field { margin-bottom: 1.15rem; }
+        .auth-form .field > label, .auth-form .field label[for] { display: inline-block; font-size: .875rem; font-weight: 500; color: #1e293b; margin-bottom: .45rem; }
+        .auth-form .form-control {
+            height: 48px; padding: 0 .95rem; font-size: .95rem;
+            border: 1px solid #d5dbe5; border-radius: 10px; background: #fff;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .auth-form .form-control::placeholder { color: #a0aabb; }
+        .auth-form .form-control:hover { border-color: #b9c3d3; }
+        .auth-form .form-control:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
+        .auth-form .form-control.is-invalid { border-color: #dc2626; background-image: none; padding-right: .95rem; }
+        .auth-form .form-control.is-invalid:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, .12); }
+        .auth-form .invalid-feedback { font-size: .82rem; margin-top: .35rem; }
+
+        .pw-wrap { position: relative; }
+        .pw-wrap .form-control { padding-right: 2.9rem; }
+        .pw-toggle {
+            position: absolute; top: 50%; right: .4rem; transform: translateY(-50%);
+            width: 36px; height: 36px; border: 0; background: transparent; border-radius: 8px;
+            color: #94a3b8; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .pw-toggle:hover { color: #334155; background: #f1f5f9; }
+
+        .link-sub { font-size: .84rem; color: #2563eb; text-decoration: none; font-weight: 500; }
+        .link-sub:hover { text-decoration: underline; }
+
+        .auth-form .form-check-label { font-size: .9rem; color: #475569; }
+        .auth-form .form-check-input { width: 1.05em; height: 1.05em; margin-top: .22em; border-color: #c3ccd9; }
+
+        .btn-submit { height: 48px; border-radius: 10px; font-weight: 600; font-size: .98rem; }
+
+        .role-pick { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+        .role-pick input { position: absolute; opacity: 0; pointer-events: none; }
+        .role-pick label {
+            display: block; margin: 0 !important; cursor: pointer;
+            padding: .8rem .95rem; border: 1px solid #d5dbe5; border-radius: 10px; background: #fff;
+            transition: border-color .15s, background-color .15s, box-shadow .15s;
+        }
+        .role-pick label:hover { border-color: #b9c3d3; }
+        .role-pick .t { display: block; font-weight: 600; color: #0b0f19; font-size: .92rem; }
+        .role-pick .d { display: block; font-size: .78rem; color: #64748b; margin-top: .1rem; font-weight: 400; }
+        .role-pick input:checked + label { border-color: #2563eb; background: #f5f8ff; box-shadow: 0 0 0 1px #2563eb inset; }
+        .role-pick input:focus-visible + label { box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
+
+        .auth-switch { text-align: center; font-size: .9rem; color: #64748b; margin: 1.75rem 0 0; }
+        .auth-switch a { color: #2563eb; font-weight: 600; text-decoration: none; }
+        .auth-switch a:hover { text-decoration: underline; }
         @media (min-width: 992px) {
             html, body { height: 100%; }
             .auth-split, .auth-panel { min-height: 100vh; }
@@ -51,7 +101,7 @@
         <div class="col-lg-6 d-none d-lg-block auth-hero">
             <div class="auth-hero-inner">
                 <a href="{{ url('/') }}" class="auth-brand">
-                    <img src="{{ asset('images/logo.png') }}" alt="">Marketplace Jasa
+                    <img src="{{ asset('images/logo.png') }}" alt=""><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
                 </a>
 
                 <div>
@@ -71,7 +121,7 @@
         <!-- Sisi kanan: form -->
         <div class="col-12 col-lg-6 auth-panel d-flex flex-column align-items-center justify-content-center p-4 p-md-5">
             <a href="{{ url('/') }}" class="d-lg-none auth-brand-dark mb-4">
-                <img src="{{ asset('images/logo.png') }}" alt="">Marketplace Jasa
+                <img src="{{ asset('images/logo.png') }}" alt=""><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
             </a>
 
             <div class="auth-form">
@@ -88,6 +138,17 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var input = document.getElementById(btn.dataset.target);
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+        btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+    });
+});
+</script>
 @stack('styles')
 @stack('scripts')
 </body>

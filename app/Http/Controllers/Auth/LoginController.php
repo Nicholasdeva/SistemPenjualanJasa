@@ -19,6 +19,14 @@ class LoginController extends Controller
         $credentials = $request->validated();
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            if (Auth::user()->isBlocked()) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors(['email' => 'Akun ini diblokir oleh admin.'])->onlyInput('email');
+            }
+
             $request->session()->regenerate();
 
             // /dashboard akan meneruskan ke dashboard sesuai role

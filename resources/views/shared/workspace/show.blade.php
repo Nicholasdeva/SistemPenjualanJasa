@@ -2,6 +2,16 @@
 
 @section('title', 'Workspace Pesanan ' . $order->invoice_no)
 
+@push('styles')
+<style>
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: .5rem 0 .35rem; }
+    .countdown > div { background: #fff; border: 1px solid #dfe5ee; border-radius: .6rem; padding: .45rem 0; }
+    .countdown b { display: block; font-size: 1.35rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: #0b0f19; }
+    .countdown small { font-size: .68rem; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+    @media (min-width: 992px) { .ws-side { position: sticky; top: 84px; } }
+</style>
+@endpush
+
 @section('content')
 @php
     $service = $order->servicePackage?->service;
@@ -86,10 +96,9 @@
 </div>
 
 <div class="row g-4">
-    <!-- Kolom Kiri (8 Kolom): Kartu Brief, Daftar File Hasil, dan Ruang Chat -->
     <div class="col-lg-8">
         <!-- 1. Kartu Brief Proyek -->
-        <x-card title="Brief & Spesifikasi Proyek" subtitle="Instruksi resmi dari pembeli saat pemesanan" icon="bi-journal-text" class="mb-4">
+        <x-card title="Brief & Spesifikasi Proyek" icon="bi-journal-text" class="mb-4">
             @if (filled($order->project_brief))
                 <p class="mb-0 text-dark" style="line-height: 1.65; white-space: pre-line;">{{ $order->project_brief }}</p>
             @else
@@ -97,93 +106,8 @@
             @endif
         </x-card>
 
-        <!-- 2. Daftar File Hasil Kerja -->
-        <x-card title="Daftar File Hasil Kerja" subtitle="File pengiriman resmi dari penjual untuk pesanan ini" icon="bi-folder-check" class="mb-4">
-            @if (empty($deliverables))
-                <x-empty-state
-                    title="Belum Ada File Hasil"
-                    description="Penjual belum mengunggah file hasil pekerjaan untuk pesanan ini."
-                    icon="bi-cloud-arrow-up"
-                />
-            @else
-                <div class="list-group list-group-flush">
-                    @foreach ($deliverables as $item)
-                        <div class="list-group-item px-0 py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div class="d-flex align-items-start gap-3">
-                                <i class="bi bi-file-earmark-arrow-down text-primary fs-4 lh-1 mt-1"></i>
-                                <div>
-                                    <div class="d-flex align-items-center flex-wrap gap-2">
-                                        <span class="fw-semibold text-dark">{{ $item['filename'] }}</span>
-                                        <span class="badge text-bg-light border">{{ $item['version'] }}</span>
-                                    </div>
-                                    @if ($item['note'] !== '')
-                                        <div class="small text-secondary mt-1">{{ $item['note'] }}</div>
-                                    @endif
-                                    <div class="text-muted" style="font-size: 0.76rem;">
-                                        @if ($item['filesize'])
-                                            Ukuran: {{ $item['filesize'] }} •
-                                        @endif
-                                        Diunggah pada {{ $item['uploaded_at'] }}
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-nowrap">
-                                @if ($item['download_url'])
-                                    <a href="{{ $item['download_url'] }}" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-download me-1"></i>Unduh File
-                                    </a>
-                                @else
-                                    <span class="badge text-bg-light border text-muted">Tanpa berkas</span>
-                                @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-
-            @if ($canDeliver)
-                <div class="mt-3 pt-3 border-top">
-                    <form action="{{ route('workspace.deliver', $order->id) }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        <h6 class="fw-semibold small text-uppercase text-muted mb-2">
-                            <i class="bi bi-cloud-upload me-1"></i>Unggah Hasil Kerja (Khusus Penjual)
-                        </h6>
-                        <div class="row g-2">
-                            <div class="col-md-5">
-                                <input type="file"
-                                       name="delivery_file"
-                                       accept=".jpg,.jpeg,.png,.webp,.pdf,.zip,.docx"
-                                       class="form-control form-control-sm @error('delivery_file') is-invalid @enderror"
-                                       required>
-                                @error('delivery_file')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-5">
-                                <input type="text"
-                                       name="delivery_note"
-                                       value="{{ old('delivery_note') }}"
-                                       class="form-control form-control-sm @error('delivery_note') is-invalid @enderror"
-                                       placeholder="Catatan pengiriman hasil kerja..."
-                                       required>
-                                @error('delivery_note')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-2">
-                                <button type="submit" class="btn btn-success btn-sm w-100">Kirim Hasil</button>
-                            </div>
-                        </div>
-                        <div class="form-text mt-1">
-                            Format: JPG, PNG, WEBP, PDF, ZIP, DOCX (maks. 10 MB). Mengunggah hasil akan mengubah status pesanan menjadi <code>delivered</code>.
-                        </div>
-                    </form>
-                </div>
-            @endif
-        </x-card>
-
         <!-- 3. Ruang Chat Diskusi Pembeli & Penjual -->
-        <x-card title="Diskusi Workspace" subtitle="Komunikasi terekam sebagai bukti resmi transaksi Escrow" icon="bi-chat-dots-fill">
+        <x-card title="Diskusi" icon="bi-chat-dots-fill" class="mb-4">
             <x-slot:headerAction>
                 <span class="badge text-bg-light border text-secondary fw-normal" id="chatPollIndicator">
                     <i class="bi bi-broadcast text-success me-1"></i>Sinkron otomatis
@@ -292,12 +216,92 @@
                 </form>
             @endif
         </x-card>
+        <!-- 2. Daftar File Hasil Kerja -->
+        <x-card title="Daftar File Hasil Kerja" icon="bi-folder-check" >
+            @if (empty($deliverables))
+                <p class="text-secondary small mb-0">Belum ada file hasil yang dikirim penjual.</p>
+            @else
+                <div class="list-group list-group-flush">
+                    @foreach ($deliverables as $item)
+                        <div class="list-group-item px-0 py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="bi bi-file-earmark-arrow-down text-primary fs-4 lh-1 mt-1"></i>
+                                <div>
+                                    <div class="d-flex align-items-center flex-wrap gap-2">
+                                        <span class="fw-semibold text-dark">{{ $item['filename'] }}</span>
+                                        <span class="badge text-bg-light border">{{ $item['version'] }}</span>
+                                    </div>
+                                    @if ($item['note'] !== '')
+                                        <div class="small text-secondary mt-1">{{ $item['note'] }}</div>
+                                    @endif
+                                    <div class="text-muted" style="font-size: 0.76rem;">
+                                        @if ($item['filesize'])
+                                            Ukuran: {{ $item['filesize'] }} •
+                                        @endif
+                                        Diunggah pada {{ $item['uploaded_at'] }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-nowrap">
+                                @if ($item['download_url'])
+                                    <a href="{{ $item['download_url'] }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-download me-1"></i>Unduh File
+                                    </a>
+                                @else
+                                    <span class="badge text-bg-light border text-muted">Tanpa berkas</span>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
+            @if ($canDeliver)
+                <div class="mt-3 pt-3 border-top">
+                    <form action="{{ route('workspace.deliver', $order->id) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <h6 class="fw-semibold small text-uppercase text-muted mb-2">
+                            <i class="bi bi-cloud-upload me-1"></i>Unggah Hasil Kerja (Khusus Penjual)
+                        </h6>
+                        <div class="row g-2">
+                            <div class="col-md-5">
+                                <input type="file"
+                                       name="delivery_file"
+                                       accept=".jpg,.jpeg,.png,.webp,.pdf,.zip,.docx"
+                                       class="form-control form-control-sm @error('delivery_file') is-invalid @enderror"
+                                       required>
+                                @error('delivery_file')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text"
+                                       name="delivery_note"
+                                       value="{{ old('delivery_note') }}"
+                                       class="form-control form-control-sm @error('delivery_note') is-invalid @enderror"
+                                       placeholder="Catatan pengiriman hasil kerja..."
+                                       required>
+                                @error('delivery_note')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-success btn-sm w-100">Kirim Hasil</button>
+                            </div>
+                        </div>
+                        <div class="form-text mt-1">
+                            Format: JPG, PNG, WEBP, PDF, ZIP, DOCX (maks. 10 MB). Mengunggah hasil akan mengubah status pesanan menjadi <code>delivered</code>.
+                        </div>
+                    </form>
+                </div>
+            @endif
+        </x-card>
+
     </div>
 
-    <!-- Kolom Kanan (4 Kolom): Hitung Mundur Deadline, Kuota Revisi, & Aksi Pesanan -->
     <div class="col-lg-4">
-        <!-- 1. Hitung Mundur Deadline -->
-        <x-card title="Batas Waktu Pengerjaan" icon="bi-alarm-fill" class="mb-4">
+        <div class="ws-side">
+        <x-card title="Tenggat & Revisi" icon="bi-alarm-fill" class="mb-4">
             @if ($isFinished)
                 <div class="p-3 rounded-3 text-center border bg-light">
                     <div class="small text-uppercase fw-semibold text-muted mb-1">Status Batas Waktu</div>
@@ -325,18 +329,19 @@
                     <div class="small text-uppercase fw-semibold mb-1" id="countdownLabelText">
                         {{ $isOverdue ? 'Melewati Batas Waktu (Overdue)' : 'Hitung Mundur Deadline' }}
                     </div>
-                    <div class="fs-4 fw-bold font-monospace" id="countdownTimerText">
-                        {{ $isOverdue ? 'TERLEWAT' : '--h : --j : --m : --d' }}
+                    <div class="{{ $isOverdue ? 'fs-5 fw-bold my-2' : 'countdown' }}" id="countdownTimerText">
+                        @if ($isOverdue)
+                            <span class="fw-bold">TERLEWAT</span>
+                        @else
+                            <div><b>--</b><small>Hari</small></div><div><b>--</b><small>Jam</small></div><div><b>--</b><small>Menit</small></div><div><b>--</b><small>Detik</small></div>
+                        @endif
                     </div>
                     <div class="small mt-1 {{ $isOverdue ? 'text-danger' : 'text-muted' }}">
                         Target selesai: <strong>{{ $order->deadline_at->format('d M Y, H:i') }}</strong>
                     </div>
                 </div>
             @endif
-        </x-card>
-
-        <!-- 2. Sisa Kuota Revisi -->
-        <x-card title="Kuota Revisi Paket" icon="bi-arrow-repeat" class="mb-4">
+            <hr class="my-3">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="text-muted small">Revisi Terpakai</span>
                 <span class="fw-bold">{{ $revisionUsed }} dari {{ $revisionLimit }}x</span>
@@ -356,7 +361,7 @@
         </x-card>
 
         <!-- 3. Panel Keputusan & Aksi Pesanan -->
-        <x-card title="Keputusan & Aksi Pesanan" subtitle="Tindakan sesuai peran pada pesanan ini" icon="bi-sliders2-vertical">
+        <x-card title="Aksi Pesanan" icon="bi-sliders2-vertical">
             <div class="d-grid gap-2">
                 @if ($isBuyer)
                     <!-- Tombol Setujui Hasil (Aktif hanya saat status delivered) -->
@@ -424,12 +429,13 @@
             <div class="mt-3 p-2 rounded bg-light small text-muted" style="font-size: 0.76rem;">
                 <i class="bi bi-shield-check text-success me-1"></i>
                 @if ($isBuyer)
-                    Menekan <strong>Setujui Hasil</strong> akan mengubah status pesanan menjadi <code>completed</code>. Pencairan otomatis Escrow terhubung di Tahap 3.
+                    Setelah kamu menekan <strong>Setujui Hasil</strong>, pesanan selesai dan dana escrow diteruskan ke penjual.
                 @else
                     Dana pesanan sebesar <strong>Rp {{ number_format($order->total_price, 0, ',', '.') }}</strong> ditahan aman di Escrow hingga pembeli menyetujui hasil kerja.
                 @endif
             </div>
         </x-card>
+        </div>
     </div>
 </div>
 
@@ -500,6 +506,8 @@
                 box.classList.remove('bg-light');
                 box.classList.add('bg-danger', 'bg-opacity-10', 'border-danger', 'text-danger');
                 if (labelText) labelText.textContent = 'Melewati Batas Waktu (Overdue)';
+                timerText.classList.remove('countdown');
+                timerText.classList.add('fs-5', 'fw-bold', 'my-2');
 
                 const absDiff = Math.abs(diff);
                 const overdueDays = Math.floor(absDiff / (1000 * 60 * 60 * 24));
@@ -518,7 +526,8 @@
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
             const pad = (n) => String(n).padStart(2, '0');
-            timerText.textContent = `${pad(days)}h : ${pad(hours)}j : ${pad(minutes)}m : ${pad(seconds)}d`;
+            timerText.innerHTML = [[days, 'Hari'], [hours, 'Jam'], [minutes, 'Menit'], [seconds, 'Detik']]
+                .map(([v, l]) => `<div><b>${pad(v)}</b><small>${l}</small></div>`).join('');
         }
 
         updateTimer();

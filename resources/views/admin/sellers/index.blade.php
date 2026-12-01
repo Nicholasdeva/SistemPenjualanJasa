@@ -44,7 +44,9 @@
                                 @endif
                             </td>
                             <td>
-                                @if ($profile?->is_verified)
+                                @if ($seller->isBlocked())
+                                    <span class="badge text-bg-danger" title="{{ $seller->blocked_reason }}">Diblokir</span>
+                                @elseif ($profile?->is_verified)
                                     <span class="badge text-bg-success">Terverifikasi</span>
                                 @elseif ($complete)
                                     <span class="badge text-bg-warning">Menunggu</span>
@@ -53,7 +55,13 @@
                                 @endif
                             </td>
                             <td class="text-end text-nowrap">
-                                @if ($profile)
+                                @if ($seller->isBlocked())
+                                    <form method="POST" action="{{ route('admin.sellers.unblock', $seller) }}" class="d-inline"
+                                          onsubmit="return confirm('Buka blokir penjual ini?')">
+                                        @csrf @method('PATCH')
+                                        <button class="btn btn-sm btn-outline-secondary">Buka blokir</button>
+                                    </form>
+                                @elseif ($profile)
                                     @if ($profile->is_verified)
                                         <form method="POST" action="{{ route('admin.sellers.unverify', $seller) }}" class="d-inline"
                                               onsubmit="return confirm('Cabut verifikasi penjual ini?')">

@@ -136,8 +136,8 @@ class DummyDataSeeder extends Seeder
                 [0, 'Perbaikan Bug Website PHP / Laravel', 'Basic', 'delivered', 4, 'Form kontak di website error 500 setelah update PHP 8.', null, null],
                 [1, 'Voice Over Bahasa Indonesia', 'Standard', 'revision', 5, 'Voice over iklan produk minuman, durasi 30 detik, suara wanita ceria.', null, null],
                 [2, 'Desain Kemasan Produk (Packaging)', 'Standard', 'paid', 1, 'Kemasan keripik pisang ukuran 100 gram.', null, null],
-                [3, 'Terjemahan Inggris ↔ Indonesia', 'Basic', 'pending', 0, 'Terjemahan abstrak jurnal 500 kata ke bahasa Inggris.', null, null],
-                [0, 'Kelola Iklan Meta Ads 1 Bulan', 'Basic', 'pending', 0, 'Iklan untuk toko baju muslim online.', null, null],
+                [3, 'Terjemahan Inggris ↔ Indonesia', 'Basic', 'pending_payment', 0, 'Terjemahan abstrak jurnal 500 kata ke bahasa Inggris.', null, null],
+                [0, 'Kelola Iklan Meta Ads 1 Bulan', 'Basic', 'pending_payment', 0, 'Iklan untuk toko baju muslim online.', null, null],
                 [1, 'Edit Video YouTube & Reels', 'Standard', 'disputed', 10, 'Edit 3 video reels untuk promosi katering.', null, null],
                 [2, 'Penulisan Artikel SEO 1000 Kata', 'Basic', 'cancelled', 15, 'Artikel tentang wisata Bandung.', null, null],
             ];
@@ -165,7 +165,7 @@ class DummyDataSeeder extends Seeder
                 ]);
                 $order->forceFill(['created_at' => $created, 'updated_at' => $created])->saveQuietly();
 
-                if ($status === 'pending') {
+                if ($status === 'pending_payment') {
                     Payment::create(['order_id' => $order->id, 'payment_method' => 'bank_transfer', 'amount' => $total, 'status' => 'pending']);
                     continue;
                 }

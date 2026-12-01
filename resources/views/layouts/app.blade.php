@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@hasSection('title') @yield('title') @else {{ config('app.name', 'Marketplace Jasa') }} @endif</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <title>@hasSection('title') @yield('title') @else MarketplaceJasa @endif</title>
 
     <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons 1.11.3 (Dikunci: Bootstrap 5, tidak dicampur Tailwind) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -40,8 +41,8 @@
         @endif
 
         <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.png') }}" alt="" class="brand-logo" style="height:46px;width:auto;mix-blend-mode:multiply;">
-            <span>Marketplace Jasa</span>
+            <img src="{{ asset('images/logo.png') }}" alt="" class="brand-logo" style="height:40px;width:auto;border-radius:10px;">
+            <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
 
         </a>
 
@@ -53,7 +54,9 @@
             <!-- Left Navbar Links (Berbeda per peran) -->
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
                 <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a></li>
+                @unless (request()->routeIs('home'))
                 <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ route('catalog') }}">Katalog</a></li>
+                @endunless
                 @if (request()->routeIs('home'))
                     <li class="nav-item"><a class="nav-link nav-pill" href="#cara-kerja">Cara Kerja</a></li>
                     <li class="nav-item"><a class="nav-link nav-pill" href="#faq">FAQ</a></li>
@@ -77,6 +80,11 @@
                             <li>
                                 <a class="dropdown-item py-2" href="{{ route('dashboard') }}">
                                     <i class="bi bi-speedometer2 me-2"></i>Dashboard Saya
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
+                                    <i class="bi bi-person-gear me-2"></i>Edit Profil
                                 </a>
                             </li>
                             @if ($userRole === 'seller')
@@ -189,8 +197,8 @@
     <div class="container-fluid px-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo.png') }}" alt="" style="height:28px;width:auto;mix-blend-mode:multiply;">
-                <span><strong class="text-dark">Marketplace Jasa</strong> &copy; {{ date('Y') }}</span>
+                <img src="{{ asset('images/logo.png') }}" alt="" style="height:26px;width:auto;border-radius:7px;">
+                <span><strong><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span></strong> &copy; {{ date('Y') }}</span>
             </div>
             <div class="d-flex align-items-center gap-3">
                 <span><i class="bi bi-shield-check text-primary me-1"></i>Transaksi aman dengan escrow</span>            </div>

@@ -401,3 +401,10 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
 .app-alert.alert-danger  { --al: #dc2626; --al-bg: #fef6f6; --al-line: #f6d3d3; --al-ink: #7f1d1d; }
 .app-alert.alert-warning { --al: #d97706; --al-bg: #fffaf0; --al-line: #f6e2b8; --al-ink: #78350f; }
 .app-alert.alert-info    { --al: #2563eb; --al-bg: #f5f8ff; --al-line: #d6e2fb; --al-ink: #1e3a8a; }
+
+/* ---------- Wordmark MarketplaceJasa ---------- */
+.wordmark { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.wordmark .wm-a { color: #2563eb; }
+.wordmark .wm-b { color: #0b0f19; }
+.wordmark.on-dark .wm-a { color: #8ab4ff; }
+.wordmark.on-dark .wm-b { color: #fff; }

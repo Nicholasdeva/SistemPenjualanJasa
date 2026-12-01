@@ -15,6 +15,14 @@ class CheckRole
     {
         $user = $request->user();
 
+        if ($user && $user->isBlocked()) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors(['email' => 'Akun ini diblokir oleh admin.']);
+        }
+
         if ($user && in_array($user->role, $roles, true)) {
             return $next($request);
         }

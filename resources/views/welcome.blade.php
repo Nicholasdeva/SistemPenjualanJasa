@@ -127,6 +127,16 @@
         box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
     }
 
+
+    /* ---------- Kategori populer ---------- */
+    .cat-strip { border-bottom: 1px solid #dfe5ee; background: #fff; }
+    .cat-strip .lbl { font-size: .8rem; color: #64748b; font-weight: 600; white-space: nowrap; }
+    .cat-strip a {
+        font-size: .88rem; font-weight: 600; color: #334155; text-decoration: none;
+        padding: .3rem .85rem; border: 1px solid #dfe5ee; border-radius: 999px; white-space: nowrap; background: #fff;
+    }
+    .cat-strip a:hover { border-color: #2563eb; color: #2563eb; }
+
 </style>
 @endpush
 
@@ -179,10 +189,22 @@
 </div>
 </section>
 
-<div class="container pt-5 pb-5">
+{{-- ================= KATEGORI POPULER ================= --}}
+@if ($categories->isNotEmpty())
+<section class="cat-strip py-3">
+    <div class="container d-flex flex-wrap align-items-center gap-2">
+        <span class="lbl">Kategori populer</span>
+        @foreach ($categories->take(8) as $cat)
+            <a href="{{ route('catalog', ['category' => $cat->slug]) }}">{{ $cat->name }}</a>
+        @endforeach
+    </div>
+</section>
+@endif
+
+<div class="container">
 
 {{-- ================= CARA KERJA ================= --}}
-<section id="cara-kerja" class="mb-5">
+<section id="cara-kerja" class="py-5">
     <div class="text-center mb-5">
         <h2 class="sec-title">Cara kerjanya</h2>
         <p class="sec-sub">Empat langkah, dan uangmu aman di setiap tahapnya.</p>

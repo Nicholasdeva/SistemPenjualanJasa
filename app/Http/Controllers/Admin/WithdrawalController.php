@@ -11,7 +11,7 @@ class WithdrawalController extends Controller
 {
     public function index()
     {
-        $withdrawals = Withdrawal::with('seller')->orderByDesc('created_at')->get();
+        $withdrawals = Withdrawal::with('seller', 'admin:id,name')->orderByDesc('created_at')->get();
         return view('admin.withdrawals.index', compact('withdrawals'));
     }
 
@@ -19,7 +19,7 @@ class WithdrawalController extends Controller
     public function process(Withdrawal $withdrawal, WithdrawalService $withdrawalService)
     {
         try {
-            $withdrawalService->approve($withdrawal);
+            $withdrawalService->approve($withdrawal, auth()->user());
         } catch (DomainException $e) {
             return back()->with('warning', $e->getMessage());
         }
@@ -31,7 +31,7 @@ class WithdrawalController extends Controller
     public function reject(Withdrawal $withdrawal, WithdrawalService $withdrawalService)
     {
         try {
-            $withdrawalService->reject($withdrawal);
+            $withdrawalService->reject($withdrawal, auth()->user());
         } catch (DomainException $e) {
             return back()->with('warning', $e->getMessage());
         }

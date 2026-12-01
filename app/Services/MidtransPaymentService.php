@@ -99,12 +99,18 @@ class MidtransPaymentService
     /** Cek signature_key notifikasi: sha512(order_id + status_code + gross_amount + server_key). */
     public function verifySignature(array $payload): bool
     {
-        $expected = hash(
-            'sha512',
-            ($payload['order_id'] ?? '') . ($payload['status_code'] ?? '') . ($payload['gross_amount'] ?? '') . Config::$serverKey
-        );
+        $base     = ($payload['order_id'] ?? '') . ($payload['status_code'] ?? '') . ($payload['gross_amount'] ?? '');
+        $received = (string) ($payload['signature_key'] ?? '');
 
-        return hash_equals($expected, (string) ($payload['signature_key'] ?? ''));
+        // Cocok dengan Signature Secret Key (dashboard baru) atau Server Key (format lama).
+        $keys = array_filter([config('services.midtrans.signature_key'), Config::$serverKey]);
+        foreach ($keys as $key) {
+            if (hash_equals(hash('sha512', $base . $key), $received)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** Dipakai webhook. Hasil: paid | pending | failed | invalid_signature | not_found | amount_mismatch */

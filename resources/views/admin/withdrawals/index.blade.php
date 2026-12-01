@@ -40,7 +40,12 @@
                             <td>{{ $withdrawal->seller->name ?? '-' }}</td>
                             <td class="text-secondary">{{ $withdrawal->bank_account }}</td>
                             <td class="mono text-nowrap">Rp{{ number_format($withdrawal->amount, 0, ',', '.') }}</td>
-                            <td><span class="badge {{ $class }}">{{ $label }}</span></td>
+                            <td>
+                                <span class="badge {{ $class }}">{{ $label }}</span>
+                                @if ($withdrawal->admin)
+                                    <div class="small text-secondary mt-1">oleh {{ $withdrawal->admin->name }}</div>
+                                @endif
+                            </td>
                             <td class="text-end">
                                 @if ($withdrawal->status === 'pending')
                                     <form action="{{ route('admin.withdrawals.process', $withdrawal) }}" method="POST" class="d-inline"

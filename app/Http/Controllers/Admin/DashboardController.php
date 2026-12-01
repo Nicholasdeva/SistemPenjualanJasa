@@ -20,8 +20,15 @@ class DashboardController extends Controller
             'orders'              => Order::count(),
             'escrow_total'        => SellerProfile::sum('escrow_balance'),
             'withdrawals_pending' => Withdrawal::where('status', 'pending')->count(),
+            // Pendapatan platform = biaya platform dari pesanan yang sudah selesai.
+            'platform_revenue'    => Order::where('status', 'completed')->sum('platform_fee'),
+            'withdrawn_total'     => Withdrawal::where('status', 'approved')->sum('amount'),
         ];
 
-        return view('admin.dashboard', compact('stats'));
+        $usersByRole = User::selectRaw('role, count(*) as total')->groupBy('role')->pluck('total', 'role');
+
+        $ordersByStatus = Order::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
+        return view('admin.dashboard', compact('stats', 'usersByRole', 'ordersByStatus'));
     }
 }

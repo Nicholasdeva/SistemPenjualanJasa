@@ -55,6 +55,7 @@ class Service extends Model
     public function scopeVisibleInCatalog(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PUBLISHED)
+            ->whereHas('seller', fn ($q) => $q->whereNull('blocked_at'))
             ->whereHas('seller.sellerProfile', fn ($q) => $q->where('is_verified', true));
     }
 

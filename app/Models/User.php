@@ -22,6 +22,11 @@ class User extends Authenticatable
         return $this->hasOne(SellerProfile::class);
     }
 
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null;
+    }
+
     public function services()
     {
         return $this->hasMany(Service::class, 'seller_id');
@@ -44,6 +49,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'blocked_at' => 'datetime',
             'password' => 'hashed',
         ];
     }

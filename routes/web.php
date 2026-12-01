@@ -31,6 +31,12 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
+Route::middleware('auth')->group(function () {
+    Route::get('profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
+    Route::put('profile/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password');
+});
+
 Route::post('logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
@@ -52,6 +58,8 @@ Route::middleware(['auth', 'role:buyer'])
 
         Route::get('payments', [Buyer\OrderListController::class, 'pendingPayments'])->name('payments.index');
         Route::get('reviews', [Buyer\OrderListController::class, 'reviewable'])->name('reviews.index');
+
+        Route::post('sellers/{seller}/report', [Buyer\SellerReportController::class, 'store'])->name('reports.store');
 
         Route::get('checkout/{package}', [Buyer\CheckoutController::class, 'show'])->name('checkout');
         Route::post('checkout', [Buyer\CheckoutController::class, 'store'])->name('checkout.store');
@@ -108,6 +116,14 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('sellers', [Admin\SellerController::class, 'index'])->name('sellers.index');
         Route::patch('sellers/{user}/verify', [Admin\SellerController::class, 'verify'])->name('sellers.verify');
         Route::patch('sellers/{user}/unverify', [Admin\SellerController::class, 'unverify'])->name('sellers.unverify');
+
+        Route::patch('sellers/{user}/unblock', [Admin\SellerController::class, 'unblock'])->name('sellers.unblock');
+
+        Route::get('cashflow', [Admin\CashFlowController::class, 'index'])->name('cashflow.index');
+
+        Route::get('reports', [Admin\ReportController::class, 'index'])->name('reports.index');
+        Route::patch('reports/{report}/block', [Admin\ReportController::class, 'block'])->name('reports.block');
+        Route::patch('reports/{report}/dismiss', [Admin\ReportController::class, 'dismiss'])->name('reports.dismiss');
 
         Route::get('categories', [Admin\CategoryController::class, 'index'])->name('categories.index');
         Route::post('categories', [Admin\CategoryController::class, 'store'])->name('categories.store');

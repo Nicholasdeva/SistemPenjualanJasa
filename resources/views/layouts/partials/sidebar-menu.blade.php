@@ -124,5 +124,13 @@
             <i class="bi bi-exclamation-octagon"></i>
             <span>Dispute Center</span>
         </a>
+        <a class="nav-link {{ request()->is('admin/cashflow*') ? 'active' : '' }}" href="{{ route('admin.cashflow.index') }}">
+            <i class="bi bi-cash-stack"></i>
+            <span>Arus Kas</span>
+        </a>
+        <a class="nav-link {{ request()->is('admin/reports*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
+            <i class="bi bi-flag"></i>
+            <span>Laporan Penjual</span>
+        </a>
     </nav>
 @endif
