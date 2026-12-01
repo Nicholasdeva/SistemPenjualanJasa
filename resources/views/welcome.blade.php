@@ -149,7 +149,7 @@
         <div class="col-lg-6 position-relative" style="z-index: 1;">
             <div class="hero-badge mb-4">
                 <span class="tag">Pengguna kami</span>
-                <span class="txt">Dipercaya {{ number_format(max($stats['sellers'], 1) * 10, 0, ',', '.') }}+ orang</span>
+                <span class="txt">{{ number_format($stats['users'], 0, ',', '.') }} pengguna terdaftar</span>
             </div>
 
             <h1 class="mb-4">Jasa Digital Jadi Lebih Mudah dan Aman</h1>

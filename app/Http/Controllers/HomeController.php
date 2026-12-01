@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Review;
 use App\Models\SellerProfile;
 use App\Models\Service;
+use App\Models\User;
 use Throwable;
 
 class HomeController extends Controller
@@ -15,7 +16,7 @@ class HomeController extends Controller
     {
         $categories = collect();
         $services = collect();
-        $stats = ['services' => 0, 'sellers' => 0, 'completed' => 0, 'rating' => null];
+        $stats = ['services' => 0, 'sellers' => 0, 'completed' => 0, 'rating' => null, 'users' => 0];
 
         try {
             $categories = Category::query()
@@ -39,6 +40,7 @@ class HomeController extends Controller
                 'sellers'   => SellerProfile::where('is_verified', true)->count(),
                 'completed' => Order::where('status', 'completed')->count(),
                 'rating'    => Review::avg('rating'),
+                'users'     => User::count(),
             ];
         } catch (Throwable $e) {
             // Tabel belum dimigrasi — halaman tetap tampil dengan konten default.

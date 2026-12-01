@@ -79,5 +79,8 @@ class DatabaseSeeder extends Seeder
 
         // Data dummy lengkap (akun @gmail.com, password: 123)
         $this->call(DummyDataSeeder::class);
+
+        // Akun demo siap tes: admin@gmail.com, penjual@gmail.com, pembeli@gmail.com (password: 123)
+        $this->call(DemoSeeder::class);
     }
 }
