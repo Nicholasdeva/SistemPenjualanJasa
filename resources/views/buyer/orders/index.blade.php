@@ -84,9 +84,11 @@
                                     @if ($isOverdue)
                                         <div class="text-danger small">Terlambat</div>
                                     @endif
-                                @else
-                                    <span>Menunggu bayar</span>
-                                @endif
+                                @elseif ($isPending)
+    <span>Menunggu bayar</span>
+@else
+    <span>-</span>
+@endif
                             </td>
                             <td class="text-end text-nowrap">
                                 <div class="d-inline-flex gap-1">

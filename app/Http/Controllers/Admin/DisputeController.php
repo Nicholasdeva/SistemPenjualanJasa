@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Dispute;
 use App\Services\EscrowService;
+use Illuminate\Support\Facades\Storage;
 use DomainException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,11 +20,22 @@ class DisputeController extends Controller
 
     public function show(Dispute $dispute)
     {
-        $dispute->load(['raiser', 'order.buyer', 'order.servicePackage.service.seller']);
-
+               $dispute->load(['raiser', 'order.buyer', 'order.servicePackage.service.seller', 'order.messages.sender']);
         return view('admin.disputes.show', compact('dispute'));
     }
+    /** Unduh lampiran dari pesanan yang disengketakan. */
+    public function attachment(Dispute $dispute, int $message)
+    {
+        $file = $dispute->order->messages()->findOrFail($message);
 
+        abort_unless(
+            $file->attachment_url && Storage::disk('public')->exists($file->attachment_url),
+            404,
+            'Berkas tidak ditemukan.'
+        );
+
+        return Storage::disk('public')->download($file->attachment_url, $file->attachmentName());
+    }
     public function resolve(Request $request, Dispute $dispute, EscrowService $escrow)
     {
         $data = $request->validate([
@@ -50,6 +62,7 @@ class DisputeController extends Controller
                 // Nilai status mengikuti enum di migration.
                 $locked->status = $data['resolution'] === 'refund' ? 'resolved_buyer_refund' : 'resolved_seller_payout';
                 $locked->admin_decision = $data['admin_decision'] ?? null;
+                $locked->admin_id = auth()->id();
                 $locked->save();
             });
         } catch (DomainException $e) {
