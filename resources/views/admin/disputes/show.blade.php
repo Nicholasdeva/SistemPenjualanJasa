@@ -37,7 +37,7 @@
                         <div class="small text-secondary">{{ $delivery->created_at?->format('d M Y, H:i') }}</div>
                         <div style="white-space: pre-line;">{{ $delivery->displayMessage() }}</div>
                         @if ($delivery->attachment_url)
-                            <a href="{{ route('workspace.attachment', [$order->id, $delivery->id]) }}" class="small">
+                                                        <a href="{{ route('admin.disputes.attachment', [$dispute->id, $delivery->id]) }}" class="small">
                                 <i class="bi bi-download me-1"></i>{{ $delivery->attachmentName() }}
                             </a>
                         @endif
@@ -61,7 +61,7 @@
                         </div>
                         <div style="white-space: pre-line;">{{ $message->displayMessage() }}</div>
                         @if ($message->attachment_url)
-                            <a href="{{ route('workspace.attachment', [$order->id, $message->id]) }}" class="small">
+                               <a href="{{ route('admin.disputes.attachment', [$dispute->id, $message->id]) }}" class="small">
                                 <i class="bi bi-paperclip me-1"></i>{{ $message->attachmentName() }}
                             </a>
                         @endif

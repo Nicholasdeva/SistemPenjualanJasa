@@ -125,4 +125,5 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('disputes', [Admin\DisputeController::class, 'index'])->name('disputes.index');
         Route::get('disputes/{dispute}', [Admin\DisputeController::class, 'show'])->name('disputes.show');
         Route::patch('disputes/{dispute}/resolve', [Admin\DisputeController::class, 'resolve'])->name('disputes.resolve');
+                Route::get('disputes/{dispute}/attachments/{message}', [Admin\DisputeController::class, 'attachment'])->name('disputes.attachment');
     });
