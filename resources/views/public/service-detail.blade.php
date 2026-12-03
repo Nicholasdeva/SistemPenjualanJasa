@@ -135,7 +135,7 @@
     </div>
 
     {{-- Profil penjual --}}
-    <div class="col-lg-4">
+    <div class="col-lg-4 side-sticky">
         <div class="card">
             <div class="card-body p-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
@@ -176,7 +176,6 @@
             <form method="POST" action="{{ route('buyer.reports.store', $service->seller_id) }}" class="modal-content">
                 @csrf
                 <div class="modal-header gap-3">
-                    <span class="modal-ico"><i class="bi bi-flag"></i></span>
                     <div class="modal-head-text flex-grow-1">
                         <h2 class="modal-title">Laporkan {{ $sellerName }}</h2>
                         <p class="modal-sub">Laporan dibaca admin. Penjual tidak melihat siapa pelapornya.</p>

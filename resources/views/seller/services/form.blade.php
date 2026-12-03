@@ -135,7 +135,7 @@
             </div>
         </div>
 
-        <div class="col-lg-4">
+        <div class="col-lg-4 side-sticky">
             <div class="card mb-4">
                 <div class="card-header bg-white py-3">
                     <h2 class="h6 fw-semibold mb-0">Gambar sampul</h2>

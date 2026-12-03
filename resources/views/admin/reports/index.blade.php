@@ -79,7 +79,6 @@
                 <form method="POST" action="{{ route('admin.reports.block', $report) }}" class="modal-content">
                     @csrf @method('PATCH')
                     <div class="modal-header gap-3">
-                        <span class="modal-ico"><i class="bi bi-slash-circle"></i></span>
                         <div class="modal-head-text flex-grow-1">
                             <h2 class="modal-title">Blokir {{ $report->seller->name }}?</h2>
                             <p class="modal-sub">Tindakan ini langsung berlaku dan bisa dibuka lagi dari menu Penjual.</p>

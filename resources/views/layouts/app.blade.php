@@ -211,7 +211,6 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header gap-3">
-                <span class="modal-ico"><i class="bi bi-shield-check" data-ac-icon></i></span>
                 <div class="modal-head-text flex-grow-1">
                     <h5 class="modal-title" id="appConfirmTitle" data-ac-title>Konfirmasi tindakan</h5>
                     <p class="modal-sub" data-ac-message></p>
@@ -244,7 +243,6 @@
         q('[data-ac-title]').textContent = form.dataset.confirmTitle || 'Konfirmasi tindakan';
         q('[data-ac-message]').textContent = form.dataset.confirm;
         q('[data-ac-ok]').textContent = form.dataset.confirmOk || 'Ya, lanjutkan';
-        q('[data-ac-icon]').className = 'bi ' + (form.dataset.confirmIcon || 'bi-shield-check');
         modal.show();
     });
 

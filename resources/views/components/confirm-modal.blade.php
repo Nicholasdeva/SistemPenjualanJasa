@@ -20,7 +20,6 @@
                 @endif
 
                 <div class="modal-header gap-3">
-                    <span class="modal-ico"><i class="bi {{ $icon }}"></i></span>
                     <div class="modal-head-text flex-grow-1">
                         <h5 class="modal-title" id="{{ $id }}Label">{{ $title }}</h5>
                         <p class="modal-sub">{{ $message }}</p>

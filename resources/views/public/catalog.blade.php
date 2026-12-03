@@ -11,7 +11,7 @@
 
 <div class="row g-4">
     {{-- Filter katalog --}}
-    <aside class="col-lg-3">
+    <aside class="col-lg-3 side-sticky">
         <form action="{{ route('catalog') }}" method="GET" class="card">
             <div class="card-body">
                 <label for="q" class="form-label small fw-semibold">Cari jasa</label>

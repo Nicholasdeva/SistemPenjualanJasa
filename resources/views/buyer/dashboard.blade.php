@@ -197,7 +197,7 @@
     </div>
 
     <!-- Kolom Kanan: Rekomendasi Jasa dari Katalog -->
-    <div class="col-lg-4">
+    <div class="col-lg-4 side-sticky">
         <x-card title="Jasa Terbaru di Katalog" subtitle="Rekomendasi dari penjual terverifikasi" icon="bi-stars">
             <div class="d-flex flex-column gap-3">
                 @forelse ($savedServices as $srv)
