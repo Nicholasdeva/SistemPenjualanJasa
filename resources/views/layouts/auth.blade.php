@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
     <title>@yield('title') · MarketplaceJasa</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -22,11 +22,21 @@
             background: linear-gradient(180deg, rgba(15,23,42,.6) 0%, rgba(15,23,42,.1) 25%, rgba(15,23,42,.55) 55%, rgba(15,23,42,.92) 100%);
         }
         .auth-hero-inner { position: relative; z-index: 1; height: 100%; min-height: 0; padding: 2rem 3rem; display: flex; flex-direction: column; justify-content: space-between; }
-        .auth-brand { display: inline-flex; align-self: flex-start; align-items: center; gap: .6rem; text-decoration: none; font-size: 1.05rem; background: #fff; padding: .4rem 1rem .4rem .4rem; border-radius: 14px; box-shadow: 0 8px 24px -10px rgba(15, 23, 42, .45); }
-        .auth-brand img { height: 34px !important; border-radius: 9px; }
-        .auth-brand img, .auth-brand-dark img { height: 40px; width: auto; }
-        .auth-brand img, .auth-brand-dark img { border-radius: 10px; }
-        .auth-brand-dark { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; color: #0f172a; text-decoration: none; }
+        .auth-back {
+            display: inline-flex; align-self: flex-start; align-items: center; gap: .5rem;
+            text-decoration: none; font-size: .92rem; font-weight: 600; color: #0f172a;
+            background: #fff; padding: .5rem 1.05rem; border-radius: 999px;
+            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, .45);
+            transition: background-color .15s, transform .15s;
+        }
+        .auth-back:hover { background: #f8fafc; color: #0f172a; transform: translateX(-2px); }
+        .auth-back-dark {
+            display: inline-flex; align-items: center; gap: .45rem;
+            font-size: .9rem; font-weight: 600; color: #334155; text-decoration: none;
+            padding: .45rem .9rem; border: 1px solid #d5dbe5; border-radius: 999px; background: #fff;
+            transition: border-color .15s, color .15s, transform .15s;
+        }
+        .auth-back-dark:hover { border-color: #0f172a; color: #0f172a; transform: translateX(-2px); }
         .auth-hero h2 { color: #fff !important; text-shadow: 0 2px 14px rgba(0,0,0,.35); font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
         .auth-points { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
         .auth-points li {
@@ -100,8 +110,8 @@
         <!-- Sisi kiri: foto -->
         <div class="col-lg-6 d-none d-lg-block auth-hero">
             <div class="auth-hero-inner">
-                <a href="{{ url('/') }}" class="auth-brand">
-                    <img src="{{ asset('images/logo.png') }}" alt=""><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
+                <a href="{{ route('home') }}" class="auth-back">
+                    <i class="bi bi-arrow-left"></i><span>Kembali</span>
                 </a>
 
                 <div>
@@ -120,9 +130,11 @@
 
         <!-- Sisi kanan: form -->
         <div class="col-12 col-lg-6 auth-panel d-flex flex-column align-items-center justify-content-center p-4 p-md-5">
-            <a href="{{ url('/') }}" class="d-lg-none auth-brand-dark mb-4">
-                <img src="{{ asset('images/logo.png') }}" alt=""><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
-            </a>
+            <div class="w-100 d-lg-none mb-4" style="max-width: 400px;">
+                <a href="{{ route('home') }}" class="auth-back-dark">
+                    <i class="bi bi-arrow-left"></i><span>Kembali</span>
+                </a>
+            </div>
 
             <div class="auth-form">
                 @foreach (['status' => 'success', 'success' => 'success', 'error' => 'danger', 'warning' => 'warning', 'info' => 'info'] as $key => $type)
