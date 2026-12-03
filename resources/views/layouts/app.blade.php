@@ -88,11 +88,6 @@
                                 <span class="badge {{ $roleLabel['class'] }} mt-1">{{ $roleLabel['text'] }}</span>
                             </li>
                             <li>
-                                <a class="dropdown-item py-2" href="{{ $dashboardUrl ?? route('dashboard') }}">
-                                    <i class="bi bi-speedometer2 me-2"></i>Dashboard Saya
-                                </a>
-                            </li>
-                            <li>
                                 <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
                                     <i class="bi bi-person-gear me-2"></i>Edit Profil
                                 </a>
