@@ -29,6 +29,12 @@ class LoginController extends Controller
 
             $request->session()->regenerate();
 
+            $user = Auth::user();
+            if ($user->role === 'seller' && ! $user->isVerifiedSeller() && ! $user->hasCompletedSellerProfile()) {
+                return redirect()->route('seller.profile.edit')
+                    ->with('info', 'Selamat datang! Lengkapi data KTP dan rekening bank terlebih dahulu untuk proses verifikasi admin.');
+            }
+
             // /dashboard akan meneruskan ke dashboard sesuai role
             return redirect()->intended(route('dashboard'));
         }

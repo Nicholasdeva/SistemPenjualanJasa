@@ -8,14 +8,16 @@
         <h1 class="h4 fw-bold mb-1">Dashboard Penjual</h1>
         <p class="text-secondary small mb-0">Ringkasan pesanan dan saldo kamu.</p>
     </div>
-    <a href="{{ route('seller.services.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Jasa</a>
+    @if ($isVerified)
+        <a href="{{ route('seller.services.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Jasa</a>
+    @endif
 </div>
 
 @unless ($isVerified)
     <div class="alert alert-warning d-flex align-items-center gap-2 small">
         <i class="bi bi-exclamation-circle"></i>
         <div>
-            Akun kamu belum diverifikasi admin, sehingga jasa belum tampil di katalog.
+            Akun kamu belum diverifikasi admin, sehingga belum dapat menambahkan jasa baru dan jasa belum tampil di katalog.
             <a href="{{ route('seller.profile.edit') }}" class="alert-link">Lengkapi profil</a>
         </div>
     </div>

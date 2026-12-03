@@ -21,8 +21,8 @@ class StoreServiceRequest extends FormRequest
 
     public function authorize(): bool
     {
-        // Akses /seller sudah dibatasi middleware role:seller
-        return true;
+        // Hanya penjual terverifikasi admin yang boleh menambahkan jasa baru.
+        return $this->user()?->isVerifiedSeller() ?? false;
     }
 
     public function rules(): array

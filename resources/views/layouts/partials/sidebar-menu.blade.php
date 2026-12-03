@@ -71,10 +71,12 @@
             <i class="bi bi-collection"></i>
             <span>Daftar Jasa Saya</span>
         </a>
-        <a class="nav-link {{ request()->routeIs('seller.services.create') ? 'active' : '' }}" href="{{ route('seller.services.create') }}">
-            <i class="bi bi-plus-circle"></i>
-            <span>Tambah Jasa Baru</span>
-        </a>
+        @if (auth()->user()?->isVerifiedSeller())
+            <a class="nav-link {{ request()->routeIs('seller.services.create') ? 'active' : '' }}" href="{{ route('seller.services.create') }}">
+                <i class="bi bi-plus-circle"></i>
+                <span>Tambah Jasa Baru</span>
+            </a>
+        @endif
         <a class="nav-link {{ request()->routeIs('seller.orders.*') ? 'active' : '' }}" href="{{ route('seller.orders.index') }}">
             <i class="bi bi-inbox"></i>
             <span>Pesanan Masuk</span>

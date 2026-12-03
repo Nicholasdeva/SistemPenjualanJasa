@@ -27,6 +27,21 @@ class User extends Authenticatable
         return $this->blocked_at !== null;
     }
 
+    public function isVerifiedSeller(): bool
+    {
+        return $this->role === 'seller' && (bool) optional($this->sellerProfile)->is_verified;
+    }
+
+    public function hasCompletedSellerProfile(): bool
+    {
+        $profile = $this->sellerProfile;
+
+        return $profile !== null
+            && filled($profile->ktp_number)
+            && filled($profile->bank_name)
+            && filled($profile->bank_account);
+    }
+
     public function services()
     {
         return $this->hasMany(Service::class, 'seller_id');

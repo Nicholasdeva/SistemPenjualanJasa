@@ -160,7 +160,11 @@
                     @if (auth()->user()->role === 'buyer')
                         <a href="#jasa-populer" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                     @elseif (auth()->user()->role === 'seller')
-                        <a href="{{ route('seller.services.create') }}" class="btn btn-primary btn-pill">Tambah Jasa</a>
+                        @if (auth()->user()->isVerifiedSeller())
+                            <a href="{{ route('seller.services.create') }}" class="btn btn-primary btn-pill">Tambah Jasa</a>
+                        @else
+                            <a href="{{ route('seller.profile.edit') }}" class="btn btn-primary btn-pill">Lengkapi Profil</a>
+                        @endif
                     @endif
                 @endguest
             </div>
@@ -273,7 +277,11 @@
                     <a href="{{ route('register', ['role' => 'seller']) }}" class="btn btn-outline-primary">Daftar sebagai penjual</a>
                 @else
                     @if ($user->role === 'seller')
-                        <a href="{{ route('seller.services.create') }}" class="btn btn-outline-primary">Tambah jasa baru</a>
+                        @if ($user->isVerifiedSeller())
+                            <a href="{{ route('seller.services.create') }}" class="btn btn-outline-primary">Tambah jasa baru</a>
+                        @else
+                            <a href="{{ route('seller.profile.edit') }}" class="btn btn-outline-primary">Lengkapi profil penjual</a>
+                        @endif
                     @endif
                 @endguest
             </div>

@@ -8,14 +8,16 @@
         <h1 class="h4 fw-bold mb-1">Jasa Saya</h1>
         <p class="text-secondary small mb-0">Kelola jasa dan paket yang kamu tawarkan.</p>
     </div>
-    <a href="{{ route('seller.services.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Jasa</a>
+    @if ($isVerified)
+        <a href="{{ route('seller.services.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Jasa</a>
+    @endif
 </div>
 
 @unless ($isVerified)
     <div class="alert alert-warning small d-flex gap-2">
         <i class="bi bi-exclamation-circle"></i>
         <div>
-            Akunmu belum diverifikasi admin, jadi jasa berstatus tayang belum muncul di katalog.
+            Akunmu belum diverifikasi admin, sehingga kamu belum dapat menambahkan jasa baru dan jasa berstatus tayang belum muncul di katalog.
             <a href="{{ route('seller.profile.edit') }}" class="alert-link">Lengkapi profil</a>
         </div>
     </div>
@@ -24,10 +26,10 @@
 @if ($services->isEmpty())
     <x-empty-state
         title="Belum ada jasa"
-        description="Tambahkan jasa pertama kamu beserta paket Basic, Standard, dan Premium."
+        :description="$isVerified ? 'Tambahkan jasa pertama kamu beserta paket Basic, Standard, dan Premium.' : 'Akun penjual perlu diverifikasi admin sebelum kamu dapat menambahkan jasa.'"
         icon="bi-briefcase"
-        actionText="Tambah Jasa"
-        :actionUrl="route('seller.services.create')"
+        :actionText="$isVerified ? 'Tambah Jasa' : 'Lengkapi Profil'"
+        :actionUrl="$isVerified ? route('seller.services.create') : route('seller.profile.edit')"
     />
 @else
     <div class="card">
