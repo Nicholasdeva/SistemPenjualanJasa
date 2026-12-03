@@ -37,7 +37,7 @@
 
     <div class="sidebar-heading mt-3">Eksplorasi</div>
     <nav class="nav flex-column">
-        <a class="nav-link" href="{{ Route::has('catalog') ? route('catalog') : url('/') }}">
+        <a class="nav-link {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ Route::has('catalog') ? route('catalog') : url('/') }}">
             <i class="bi bi-search"></i>
             <span>Cari Jasa Baru</span>
         </a>

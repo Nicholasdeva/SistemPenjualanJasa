@@ -109,7 +109,22 @@ a { text-underline-offset: 3px; }
         position: sticky; top: 64px; align-self: flex-start;
         height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: thin;
     }
+    .has-sidebar-layout aside.app-sidebar {
+        top: 0;
+        height: 100vh;
+    }
 }
+.sidebar-brand {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .5rem .75rem 1rem;
+    margin-bottom: .35rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+}
+.sidebar-profile-card { transition: background-color .15s ease; }
+.sidebar-profile-card:hover,
+.sidebar-profile-card.active { background: var(--brand-50); }
 .app-sidebar .nav-link {
     color: var(--muted);
     font-weight: 600;
@@ -437,5 +452,9 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
     .side-sticky {
         position: sticky; top: 84px; align-self: flex-start;
         max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: thin;
+    }
+    .has-sidebar-layout .side-sticky {
+        top: 24px;
+        max-height: calc(100vh - 48px);
     }
 }
