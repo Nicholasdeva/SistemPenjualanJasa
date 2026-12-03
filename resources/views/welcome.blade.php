@@ -153,9 +153,15 @@
             </p>
 
             <div class="d-flex flex-wrap gap-2">
-                <a href="#jasa-populer" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                 @guest
+                    <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                     <a href="{{ route('register', ['role' => 'seller']) }}" class="btn btn-outline-secondary btn-pill">Mulai Jualan</a>
+                @else
+                    @if (auth()->user()->role === 'buyer')
+                        <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
+                    @elseif (auth()->user()->role === 'seller')
+                        <a href="{{ route('seller.services.create') }}" class="btn btn-primary btn-pill">Tambah Jasa</a>
+                    @endif
                 @endguest
             </div>
         </div>
@@ -246,7 +252,9 @@
                 @guest
                     <a href="{{ route('register', ['role' => 'buyer']) }}" class="btn btn-primary">Daftar sebagai pembeli</a>
                 @else
-                    <a href="{{ route('catalog') }}" class="btn btn-outline-primary">Cari jasa</a>
+                    @if (auth()->user()->role === 'buyer')
+                        <a href="{{ route('catalog') }}" class="btn btn-outline-primary">Cari jasa</a>
+                    @endif
                 @endguest
             </div>
         </div>
@@ -305,6 +313,7 @@
 
 </div>
 
+@guest
 {{-- ================= CTA ================= --}}
 <section class="cta-band py-5">
     <div class="container py-lg-3">
@@ -314,14 +323,11 @@
                 <p class="mb-0" style="color:#dbe7ff;">Daftar gratis, temukan penjual yang cocok, dan bayar dengan aman.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-light btn-pill btn-lg text-primary">Buka dashboard</a>
-                @else
-                    <a href="{{ route('register') }}" class="btn btn-light btn-pill btn-lg text-primary">Daftar gratis</a>
-                @endauth
+                <a href="{{ route('register') }}" class="btn btn-light btn-pill btn-lg text-primary">Daftar gratis</a>
             </div>
         </div>
     </div>
 </section>
+@endguest
 
 @endsection
