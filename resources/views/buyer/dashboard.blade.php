@@ -25,7 +25,6 @@
     </x-alert>
 @endif
 
-<!-- Kartu Ringkasan Pembeli -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
         <x-card class="h-100">
@@ -89,9 +88,7 @@
 </div>
 
 <div class="row g-4">
-    <!-- Kolom Kiri: Pesanan Aktif & Riwayat Singkat -->
     <div class="col-lg-8">
-        <!-- Pesanan Aktif -->
         <x-card title="Pesanan Aktif Saat Ini" subtitle="Klik Buka Workspace untuk berdiskusi atau mengunduh hasil kerja penjual" icon="bi-lightning-charge-fill" class="mb-4">
             <x-slot:headerAction>
                 <a href="{{ route('buyer.orders.index') }}" class="btn btn-sm btn-link text-decoration-none">Lihat Semua <i class="bi bi-arrow-right"></i></a>
@@ -152,7 +149,6 @@
             @endif
         </x-card>
 
-        <!-- Riwayat Singkat Pesanan -->
         <x-card title="Riwayat Pesanan Selesai" subtitle="Pesanan terakhir yang telah tuntas dikerjakan" icon="bi-clock-history">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
@@ -196,7 +192,6 @@
         </x-card>
     </div>
 
-    <!-- Kolom Kanan: Rekomendasi Jasa dari Katalog -->
     <div class="col-lg-4 side-sticky">
         <x-card title="Jasa Terbaru di Katalog" subtitle="Rekomendasi dari penjual terverifikasi" icon="bi-stars">
             <div class="d-flex flex-column gap-3">

@@ -13,14 +13,14 @@
     <input type="hidden" name="token" value="{{ $token }}">
 
     <div class="field">
-        <label for="email">Email</label>
+        <label for="email">Email <span class="text-danger">*</span></label>
         <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                value="{{ old('email', $email) }}" autocomplete="email" required>
         @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="field">
-        <label for="password">Password baru</label>
+        <label for="password">Password baru <span class="text-danger">*</span></label>
         <div class="pw-wrap">
             <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password"
                    placeholder="Minimal 8 karakter" autocomplete="new-password" required>
@@ -30,7 +30,7 @@
     </div>
 
     <div class="field mb-4">
-        <label for="password_confirmation">Ulangi password baru</label>
+        <label for="password_confirmation">Ulangi password baru <span class="text-danger">*</span></label>
         <div class="pw-wrap">
             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation"
                    placeholder="Ketik ulang password" autocomplete="new-password" required>

@@ -34,7 +34,6 @@ class DummyDataSeeder extends Seeder
         }
 
         DB::transaction(function () {
-            // ---------- Akun ----------
             $admin = User::updateOrCreate(
                 ['email' => 'admin@gmail.com'],
                 ['name' => 'Admin Marketplace', 'password' => self::PASSWORD, 'role' => 'admin', 'email_verified_at' => now()]
@@ -81,13 +80,11 @@ class DummyDataSeeder extends Seeder
                 ]);
             }
 
-            // ---------- Kategori ----------
             $cat = [];
             foreach (['Desain', 'Pemrograman', 'Penulisan', 'Penerjemahan', 'Video', 'Pemasaran Digital', 'Data & Analitik', 'Musik & Audio'] as $name) {
                 $cat[$name] = Category::firstOrCreate(['slug' => Str::slug($name)], ['name' => $name]);
             }
 
-            // ---------- Jasa + paket ----------
             // [seller email, kategori, judul, deskripsi, harga basic, status]
             $serviceData = [
                 ['rizky.design@gmail.com', 'Desain', 'Desain Logo Minimalis untuk UMKM', 'Logo minimalis dan mudah diingat untuk usaha kamu. Termasuk 3 konsep awal, file PNG, JPG, dan file sumber AI/SVG.', 150000, 'published'],
@@ -122,7 +119,6 @@ class DummyDataSeeder extends Seeder
                 ];
             }
 
-            // ---------- Pesanan ----------
             // [buyer idx, judul jasa, paket, status, hari lalu, brief, rating?, komentar?]
             $orderData = [
                 [0, 'Desain Logo Minimalis untuk UMKM', 'Standard', 'completed', 30, 'Logo untuk kedai kopi "Kopi Senja". Nuansa hangat, warna cokelat dan oranye.', 5, 'Hasilnya bagus banget, revisinya cepat. Recommended!'],
@@ -210,7 +206,6 @@ class DummyDataSeeder extends Seeder
                 }
             }
 
-            // ---------- Penarikan saldo ----------
             $withdrawals = [
                 ['rizky.design@gmail.com', 200000, 'approved', 15],
                 ['andi.dev@gmail.com', 1000000, 'approved', 20],

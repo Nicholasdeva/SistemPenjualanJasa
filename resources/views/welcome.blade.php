@@ -24,20 +24,18 @@
     <style>
         html { scroll-behavior: smooth; }
         #jasa-populer { scroll-margin-top: 84px; }
-        /* ---------- Tipografi (khusus isi beranda, navbar tidak diubah) ---------- */
     main { --bs-body-font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; font-family: var(--bs-body-font-family); }
     main h1, main h2, main h3, main .sec-title, main .stats-bar .num, main .step-num { font-family: inherit; letter-spacing: 0; }
     main .stats-bar .num { font-variant-numeric: tabular-nums; font-weight: 700; }
     .arr { font-family: system-ui, sans-serif; }
 
-    /* ---------- Hero ---------- */
     .hero {
         position: relative;
         background: #fff;
         border-bottom: 1px solid #dfe5ee;
         overflow: hidden;
     }
-    .hero::before { /* grid tipis di latar, seperti contoh */
+    .hero::before {
         content: ''; position: absolute; inset: 0; pointer-events: none;
         background-image:
             linear-gradient(#eef1f6 1px, transparent 1px),
@@ -68,11 +66,11 @@
     .hero-art { animation: hero-float 5s ease-in-out infinite; }
     .hero-img {
         width: 100%; height: auto; position: relative;
-        mix-blend-mode: multiply; /* latar putih gambar melebur ke hero */
+        mix-blend-mode: multiply;
         -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
         mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
         transform-origin: 33% 52%;
-        transform: translateX(17%) scale(1.75); /* perbesar toolbox, buang area kosong gambar */
+        transform: translateX(17%) scale(1.75);
     }
     @media (max-width: 991.98px) { .hero-img { transform: scale(1.3); transform-origin: 33% 52%; margin: 1rem 0; } }
     @keyframes hero-float { 50% { transform: translateY(-10px); } }
@@ -84,7 +82,6 @@
     .hero-stats .num { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: #0b0f19; font-variant-numeric: tabular-nums; }
     .hero-stats .lbl { font-size: .9rem; color: #5a6880; }
 
-    /* ---------- Section ---------- */
     .sec-title { font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 600; margin-bottom: .35rem; }
     .sec-sub { color: #5a6880; margin: 0; }
 
@@ -99,7 +96,6 @@
     .cat-tile .arrow { margin-left: auto; color: #94a3b8; transition: all .18s; }
     .cat-tile:hover .arrow { color: #2563eb; transform: translateX(2px); }
 
-    /* langkah */
     .steps { position: relative; }
     .steps::before {
         content: ''; position: absolute; top: 22px; left: 12%; right: 12%;
@@ -135,7 +131,6 @@
 
 @section('content')
 
-{{-- ================= HERO ================= --}}
 <section class="hero pt-5 pb-4 pt-lg-5 pb-lg-4">
 <div class="container position-relative">
     <div class="row g-4 align-items-center">
@@ -194,7 +189,6 @@
 
 <div class="container">
 
-{{-- ================= JASA POPULER ================= --}}
 <section id="jasa-populer" class="py-5">
     <div class="mb-4">
         <h2 class="sec-title">Jasa populer</h2>
@@ -218,7 +212,6 @@
     @endif
 </section>
 
-{{-- ================= CARA KERJA ================= --}}
 <section id="cara-kerja" class="py-5">
     <div class="text-center mb-5">
         <h2 class="sec-title">Cara kerjanya</h2>
@@ -241,7 +234,6 @@
     </div>
 </section>
 
-{{-- ================= PEMBELI & PENJUAL ================= --}}
 <section class="row g-4 mb-5">
     <div class="col-lg-6">
         <div class="card role-card h-100">
@@ -289,7 +281,6 @@
     </div>
 </section>
 
-{{-- ================= FAQ ================= --}}
 <section id="faq" class="row g-4 mb-5 pt-2">
     <div class="col-lg-4">
         <h2 class="sec-title">Pertanyaan umum</h2>
@@ -322,7 +313,6 @@
 </div>
 
 @guest
-{{-- ================= CTA ================= --}}
 <section class="cta-band py-5">
     <div class="container py-lg-3">
         <div class="row align-items-center g-4">

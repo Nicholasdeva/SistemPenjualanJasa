@@ -9,7 +9,6 @@
 </div>
 
 <div class="row g-4">
-    {{-- Filter katalog --}}
     <aside class="col-lg-3 side-sticky">
         <form action="{{ route('catalog') }}" method="GET" class="card">
             <div class="card-body">

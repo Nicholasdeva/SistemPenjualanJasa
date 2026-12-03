@@ -1,4 +1,3 @@
-<!-- Footer -->
 <footer class="app-footer mt-auto py-4">
     <div class="container-fluid px-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">

@@ -93,7 +93,7 @@
                                 <li class="text-danger">Ada {{ $activeOrders[$report->seller_id] }} pesanan berjalan. Tangani lewat Dispute Center bila pembeli perlu refund.</li>
                             @endif
                         </ul>
-                        <label class="form-label small fw-semibold" for="reason{{ $report->id }}">Alasan pemblokiran</label>
+                        <label class="form-label small fw-semibold" for="reason{{ $report->id }}">Alasan pemblokiran <span class="text-danger">*</span></label>
                         <textarea id="reason{{ $report->id }}" name="blocked_reason" rows="3" class="form-control" required minlength="10" maxlength="500"
                                   placeholder="Contoh: terbukti menipu pembeli pada pesanan INV-..."></textarea>
                     </div>

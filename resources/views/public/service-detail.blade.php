@@ -21,7 +21,6 @@
 
 <div class="row g-4">
     <div class="col-lg-8">
-        {{-- Judul & deskripsi --}}
         <div class="card mb-4 overflow-hidden">
             @if ($service->thumbnail)
                 <div class="ratio ratio-16x9 border-bottom bg-light">
@@ -51,7 +50,6 @@
             </div>
         </div>
 
-        {{-- Perbandingan paket --}}
         <div class="card mb-4">
             <div class="card-header bg-white py-3">
                 <h2 class="h6 fw-semibold mb-0">Pilihan paket</h2>
@@ -109,7 +107,6 @@
             @endif
         </div>
 
-        {{-- Ulasan --}}
         <div class="card">
             <div class="card-header bg-white py-3">
                 <h2 class="h6 fw-semibold mb-0">Ulasan pembeli</h2>
@@ -133,7 +130,6 @@
         </div>
     </div>
 
-    {{-- Profil penjual --}}
     <div class="col-lg-4 side-sticky">
         <div class="card">
             <div class="card-body p-4">
@@ -183,7 +179,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold" for="reportReason">Alasan</label>
+                        <label class="form-label small fw-semibold" for="reportReason">Alasan <span class="text-danger">*</span></label>
                         <select id="reportReason" name="reason" class="form-select @error('reason') is-invalid @enderror" required>
                             <option value="" disabled @selected(! old('reason'))>Pilih alasan</option>
                             @foreach (\App\Models\SellerReport::REASONS as $key => $label)
@@ -193,7 +189,7 @@
                         @error('reason')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div>
-                        <label class="form-label small fw-semibold" for="reportDesc">Ceritakan masalahnya</label>
+                        <label class="form-label small fw-semibold" for="reportDesc">Ceritakan masalahnya <span class="text-danger">*</span></label>
                         <textarea id="reportDesc" name="description" rows="4" maxlength="1000" required
                                   class="form-control @error('description') is-invalid @enderror"
                                   placeholder="Minimal 20 karakter. Sebutkan nomor pesanan bila ada.">{{ old('description') }}</textarea>

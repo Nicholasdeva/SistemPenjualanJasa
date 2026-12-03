@@ -107,7 +107,6 @@
 <div class="container-fluid p-0">
     <div class="row g-0 auth-split">
 
-        <!-- Sisi kiri: foto -->
         <div class="col-lg-6 d-none d-lg-block auth-hero">
             <div class="auth-hero-inner">
                 <a href="{{ route('home') }}" class="auth-back">
@@ -128,7 +127,6 @@
             </div>
         </div>
 
-        <!-- Sisi kanan: form -->
         <div class="col-12 col-lg-6 auth-panel d-flex flex-column align-items-center justify-content-center p-4 p-md-5">
             <div class="w-100 d-lg-none mb-4" style="max-width: 400px;">
                 <a href="{{ route('home') }}" class="auth-back-dark">

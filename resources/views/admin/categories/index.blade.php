@@ -16,10 +16,11 @@
 
 <div class="card mb-4">
     <div class="card-body">
-        <form method="POST" action="{{ route('admin.categories.store') }}" class="row g-2">
+        <form method="POST" action="{{ route('admin.categories.store') }}" class="row g-2 align-items-end">
             @csrf
             <div class="col-12 col-md">
-                <input type="text" name="name" class="form-control" placeholder="Nama kategori baru" required>
+                <label for="new_category_name" class="form-label small fw-semibold">Nama kategori <span class="text-danger">*</span></label>
+                <input type="text" id="new_category_name" name="name" class="form-control" placeholder="Nama kategori baru" required>
             </div>
             <div class="col-12 col-md-auto">
                 <button class="btn btn-primary w-100">Tambah</button>

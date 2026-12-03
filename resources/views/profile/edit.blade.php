@@ -31,7 +31,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="name" class="form-label small fw-semibold">Nama</label>
+                        <label for="name" class="form-label small fw-semibold">Nama <span class="text-danger">*</span></label>
                         <input type="text" id="name" name="name" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror" required>
                         @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
@@ -54,17 +54,17 @@
                 <form method="POST" action="{{ route('profile.password') }}" novalidate>
                     @csrf @method('PUT')
                     <div class="mb-3">
-                        <label for="current_password" class="form-label small fw-semibold">Password saat ini</label>
+                        <label for="current_password" class="form-label small fw-semibold">Password saat ini <span class="text-danger">*</span></label>
                         <input type="password" id="current_password" name="current_password" class="form-control @error('current_password') is-invalid @enderror" required autocomplete="current-password">
                         @error('current_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="mb-3">
-                        <label for="password" class="form-label small fw-semibold">Password baru</label>
+                        <label for="password" class="form-label small fw-semibold">Password baru <span class="text-danger">*</span></label>
                         <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="new-password">
                         @error('password')<div class="invalid-feedback">{{ $message }}</div>@else<div class="form-text">Minimal 8 karakter.</div>@enderror
                     </div>
                     <div class="mb-4">
-                        <label for="password_confirmation" class="form-label small fw-semibold">Ulangi password baru</label>
+                        <label for="password_confirmation" class="form-label small fw-semibold">Ulangi password baru <span class="text-danger">*</span></label>
                         <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" required autocomplete="new-password">
                     </div>
                     <button type="submit" class="btn btn-outline-primary">Ganti password</button>

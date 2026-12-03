@@ -9,8 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CatalogController extends Controller
-{/*  */
-    // menampilkan grid jasa yang tayang
+{
     public function index(Request $request)
     {
         $categories = Category::orderBy('name')->get();

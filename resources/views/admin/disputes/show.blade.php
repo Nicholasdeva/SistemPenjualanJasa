@@ -82,6 +82,7 @@
                           data-confirm="Putusan tidak bisa diubah setelah disimpan." data-confirm-title="Simpan putusan sengketa?" data-confirm-ok="Ya, simpan putusan" data-confirm-icon="bi-hammer">
                         @csrf
                         @method('PATCH')
+                        <label class="form-label small fw-semibold">Pilih putusan <span class="text-danger">*</span></label>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
                                 <input type="radio" class="btn-check" name="resolution" id="res-refund" value="refund" @checked(old('resolution') === 'refund')>
