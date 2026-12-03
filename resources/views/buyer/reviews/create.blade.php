@@ -26,7 +26,6 @@
             </x-alert>
         @endif
 
-        <!-- Ringkasan Pesanan Selesai -->
         <x-card class="mb-4 bg-light">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                 <div>
@@ -47,7 +46,6 @@
             </div>
         </x-card>
 
-        <!-- Form Input Bintang 1-5 & Komentar -->
         <x-card title="Penilaian & Komentar Anda" icon="bi-star-half">
             <form action="{{ route('buyer.reviews.store', $orderSummary['id']) }}" method="POST">
                 @csrf

@@ -73,7 +73,6 @@ class DemoSeeder extends Seeder
                 $cat[$name] = Category::firstOrCreate(['slug' => Str::slug($name)], ['name' => $name]);
             }
 
-            // ---------- Jasa milik penjual demo ----------
             $mine = [
                 ['Desain', 'Desain UI/UX Aplikasi Mobile', 'Desain antarmuka aplikasi Android/iOS di Figma: wireframe, desain final, dan prototype yang bisa diklik.', 300000, 'published'],
                 ['Pemrograman', 'Landing Page Responsif HTML & Bootstrap', 'Landing page cepat dan responsif dengan HTML, CSS, dan Bootstrap 5. Siap dipasang di hosting mana pun.', 400000, 'published'],
@@ -86,7 +85,6 @@ class DemoSeeder extends Seeder
                 $pkg[$title] = $this->service($seller, $cat[$category], $title, $desc, $price, $status);
             }
 
-            // ---------- Jasa tambahan dari penjual dummy lain (memperkaya katalog) ----------
             $extra = [
                 ['dewi.writer@gmail.com', 'Penulisan', 'Proofreading Skripsi & Jurnal', 'Cek ejaan, tata bahasa, dan konsistensi istilah sesuai PUEBI untuk skripsi atau jurnal.', 100000],
                 ['andi.dev@gmail.com', 'Pemrograman', 'Pembuatan Bot Telegram atau WhatsApp', 'Bot otomatis untuk balas pesan, cek pesanan, atau notifikasi, lengkap dengan panduan pemakaian.', 350000],
@@ -102,7 +100,6 @@ class DemoSeeder extends Seeder
                 }
             }
 
-            // ---------- Pesanan ----------
             $others = User::whereIn('email', ['budi.santoso@gmail.com', 'siti.rahma@gmail.com', 'agus.wijaya@gmail.com'])->get()->keyBy('email');
             $rizkyLogo = $this->packagesOf('Desain Logo Minimalis untuk UMKM');
             $dewiSeo = $this->packagesOf('Penulisan Artikel SEO 1000 Kata');
@@ -137,7 +134,6 @@ class DemoSeeder extends Seeder
                 $this->order($orderBuyer, $package, $status, $daysAgo, $brief, $rating, $comment);
             }
 
-            // ---------- Penarikan saldo penjual demo ----------
             $profile = $seller->sellerProfile()->first();
             foreach ([[100000, 'approved', 10], [50000, 'pending', 1]] as [$amount, $status, $daysAgo]) {
                 $w = Withdrawal::create([
@@ -151,7 +147,6 @@ class DemoSeeder extends Seeder
                 $profile->decrement('wallet_balance', $amount);
             }
 
-            // ---------- Laporan penjual untuk dicoba admin ----------
             $fajar = User::where('email', 'fajar.marketing@gmail.com')->first();
             if ($fajar) {
                 SellerReport::firstOrCreate(

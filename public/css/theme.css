@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Tema Marketplace Jasa: menimpa variabel & komponen Bootstrap 5.3
-   Dipakai oleh layouts/app.blade.php untuk semua halaman.
-   Gaya: dominan putih, biru sebagai aksen, elemen dipisahkan garis & bayangan halus.
-   ========================================================================== */
-
 :root {
     --brand: #2563eb;
     --brand-600: #1d4ed8;
@@ -58,7 +52,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 .fw-medium { font-weight: 500 !important; }
 a { text-underline-offset: 3px; }
 
-/* ---------- Navbar ---------- */
 .app-navbar {
     background: #fff !important;
     border-bottom: 1px solid var(--line) !important;
@@ -97,7 +90,6 @@ a { text-underline-offset: 3px; }
     border: 1px solid var(--brand-100);
 }
 
-/* ---------- Sidebar ---------- */
 .app-sidebar {
     min-height: calc(100vh - 64px);
     background: #fff;
@@ -147,7 +139,6 @@ a { text-underline-offset: 3px; }
     padding: .9rem .85rem .4rem;
 }
 
-/* ---------- Kartu ---------- */
 .card {
     --bs-card-border-color: var(--line);
     --bs-card-border-radius: 1rem;
@@ -161,7 +152,6 @@ a { text-underline-offset: 3px; }
 .card-header, .card-footer,
 .card-header.bg-white, .card-footer.bg-white { background: #fff !important; border-color: var(--line); }
 
-/* ---------- Tombol ---------- */
 .btn {
     --bs-btn-font-weight: 600;
     --bs-btn-font-size: .9rem;
@@ -234,7 +224,6 @@ a { text-underline-offset: 3px; }
     --bs-btn-hover-border-color: #15803d;
 }
 
-/* ---------- Form ---------- */
 .form-control, .form-select {
     border-color: var(--line-strong);
     border-radius: .6rem;
@@ -254,7 +243,6 @@ a { text-underline-offset: 3px; }
 .form-check-input:checked { background-color: #2563eb; border-color: #2563eb; }
 .form-check-input:focus { box-shadow: 0 0 0 4px rgba(37, 99, 235, .12); }
 
-/* ---------- Tabel ---------- */
 .table {
     --bs-table-bg: transparent;
     --bs-table-hover-bg: #f5f8ff;
@@ -280,7 +268,6 @@ a { text-underline-offset: 3px; }
 .card > .table-responsive:first-child .table thead th:first-child { border-top-left-radius: calc(1rem - 1px); }
 .card > .table-responsive:first-child .table thead th:last-child { border-top-right-radius: calc(1rem - 1px); }
 
-/* ---------- Badge: pill lembut ---------- */
 .badge {
     font-weight: 600;
     font-size: .72rem;
@@ -298,7 +285,6 @@ a { text-underline-offset: 3px; }
 .badge.text-bg-light     { background: #f4f6fa !important; color: #334155 !important; }
 .badge.bg-indigo         { background: #eef0ff !important; color: #4f46e5 !important; }
 
-/* ---------- Alert ---------- */
 .alert {
     border-radius: .85rem;
     border: 1px solid transparent;
@@ -311,7 +297,6 @@ a { text-underline-offset: 3px; }
 .alert-primary { background: var(--brand-50); border-color: var(--brand-100); color: #1e40af; }
 .alert-secondary { background: #f4f6fa; border-color: var(--line); color: var(--ink-2); }
 
-/* ---------- Tabs, accordion, dropdown, breadcrumb ---------- */
 .nav-tabs { --bs-nav-tabs-border-color: var(--line); }
 .nav-tabs .nav-link {
     color: var(--muted);
@@ -347,7 +332,6 @@ a { text-underline-offset: 3px; }
 
 .breadcrumb { --bs-breadcrumb-divider-color: #cbd5e1; --bs-breadcrumb-item-active-color: var(--muted); }
 
-/* ---------- Komponen bantu ---------- */
 .page-head { margin-bottom: 1.75rem; }
 .page-head h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: .25rem; }
 .page-head p { color: var(--muted); font-size: .9rem; margin-bottom: 0; }
@@ -390,7 +374,6 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
     .app-navbar .nav-link { padding: .45rem .6rem !important; }
 }
 
-/* ---------- Navbar gaya pill ---------- */
 .app-navbar .nav-pill {
     border: 1px solid #dfe3ea;
     border-radius: 999px;
@@ -408,7 +391,6 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
 /* Navbar menyatu dengan hero (halaman full-width) */
 .app-navbar.app-navbar-flat { border-bottom: 0 !important; box-shadow: none; }
 
-/* ---------- Alert / notifikasi ---------- */
 .app-alert {
     --al: #2563eb; --al-bg: #f5f8ff; --al-line: #d6e2fb; --al-ink: #1e3a8a;
     position: relative; padding: .75rem 2.5rem .75rem .9rem;
@@ -424,14 +406,12 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
 .app-alert.alert-warning { --al: #d97706; --al-bg: #fffaf0; --al-line: #f6e2b8; --al-ink: #78350f; }
 .app-alert.alert-info    { --al: #2563eb; --al-bg: #f5f8ff; --al-line: #d6e2fb; --al-ink: #1e3a8a; }
 
-/* ---------- Wordmark MarketplaceJasa ---------- */
 .wordmark { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
 .wordmark .wm-a { color: #2563eb; }
 .wordmark .wm-b { color: #0b0f19; }
 .wordmark.on-dark .wm-a { color: #8ab4ff; }
 .wordmark.on-dark .wm-b { color: #fff; }
 
-/* ---------- Modal / pop-up konfirmasi ---------- */
 .modal-backdrop.show { opacity: .4; background: #0f172a; }
 .modal-content { border: 0; border-radius: .9rem; background: #fff; box-shadow: 0 16px 40px -12px rgba(15, 23, 42, .3); }
 .modal-header { border-bottom: 0; padding: 1.35rem 1.5rem .35rem; align-items: flex-start; }

@@ -92,8 +92,6 @@ class EscrowWithdrawalTest extends TestCase
         return SellerProfile::where('user_id', $this->seller->id)->first();
     }
 
-    // ---------------- EscrowService ----------------
-
     public function test_hold_adds_full_total_to_escrow(): void
     {
         app(EscrowService::class)->hold($this->makeOrder());
@@ -147,8 +145,6 @@ class EscrowWithdrawalTest extends TestCase
         $this->expectException(DomainException::class);
         app(EscrowService::class)->release($order);
     }
-
-    // ---------------- WithdrawalService ----------------
 
     public function test_request_deducts_wallet_immediately(): void
     {
@@ -209,8 +205,6 @@ class EscrowWithdrawalTest extends TestCase
         $this->expectException(DomainException::class);
         $service->reject($w);
     }
-
-    // ---------------- HTTP integration ----------------
 
     public function test_seller_withdrawal_form_deducts_wallet(): void
     {

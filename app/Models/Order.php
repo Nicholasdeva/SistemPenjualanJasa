@@ -38,7 +38,7 @@ class Order extends Model
         'total_price',
         'platform_fee',
         'deadline_at',
-        'seller_id', // Pastikan seller_id juga masuk fillable jika belum ada
+        'seller_id',
     ];
 
     protected function casts(): array

@@ -26,7 +26,6 @@
         : 100;
 @endphp
 
-<!-- Header Workspace -->
 <div class="card mb-4">
     <div class="card-body p-3 p-md-4">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
@@ -86,7 +85,6 @@
     </x-alert>
 @endif
 
-<!-- Banner Sinkronisasi Status (muncul otomatis via polling AJAX jika lawan bicara mengubah status pesanan) -->
 <div id="workspaceStatusSyncAlert" class="alert alert-info d-none align-items-center justify-content-between mb-4" role="alert">
     <div>
         <i class="bi bi-arrow-clockwise me-1"></i>
@@ -97,7 +95,6 @@
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <!-- 1. Kartu Brief Proyek -->
         <x-card title="Brief & Spesifikasi Proyek" icon="bi-journal-text" class="mb-4">
             @if (filled($order->project_brief))
                 <p class="mb-0 text-dark" style="line-height: 1.65; white-space: pre-line;">{{ $order->project_brief }}</p>
@@ -106,7 +103,6 @@
             @endif
         </x-card>
 
-        <!-- 3. Ruang Chat Diskusi Pembeli & Penjual -->
         <x-card title="Diskusi" icon="bi-chat-dots-fill" class="mb-4">
             <x-slot:headerAction>
                 <span class="badge text-bg-light border text-secondary fw-normal" id="chatPollIndicator">
@@ -216,7 +212,6 @@
                 </form>
             @endif
         </x-card>
-        <!-- 2. Daftar File Hasil Kerja -->
         <x-card title="Daftar File Hasil Kerja" icon="bi-folder-check" >
             @if (empty($deliverables))
                 <p class="text-secondary small mb-0">Belum ada file hasil yang dikirim penjual.</p>
@@ -360,11 +355,9 @@
             </div>
         </x-card>
 
-        <!-- 3. Panel Keputusan & Aksi Pesanan -->
         <x-card title="Aksi Pesanan" icon="bi-sliders2-vertical">
             <div class="d-grid gap-2">
                 @if ($isBuyer)
-                    <!-- Tombol Setujui Hasil (Aktif hanya saat status delivered) -->
                     <button type="button"
                             class="btn btn-success fw-semibold d-flex align-items-center justify-content-center gap-2"
                             data-bs-toggle="modal"
@@ -374,7 +367,6 @@
                         <span>Setujui Hasil &amp; Selesaikan</span>
                     </button>
 
-                    <!-- Tombol Minta Revisi (Aktif hanya saat delivered & kuota revisi tersisa) -->
                     <button type="button"
                             class="btn btn-warning text-dark fw-semibold d-flex align-items-center justify-content-center gap-2"
                             data-bs-toggle="modal"
@@ -415,7 +407,6 @@
 
                 <hr class="my-2">
 
-                <!-- Tombol Ajukan Sengketa / Dispute -->
                 <button type="button"
                         class="btn btn-outline-danger btn-sm d-flex align-items-center justify-content-center gap-2"
                         data-bs-toggle="modal"
@@ -440,7 +431,6 @@
 </div>
 
 @if ($isBuyer)
-    <!-- Modal 1: Konfirmasi Setujui Hasil -->
     <x-confirm-modal
         id="approveOrderModal"
         title="Setujui Hasil Pekerjaan?"
@@ -452,7 +442,6 @@
         icon="bi-check2-circle"
     />
 
-    <!-- Modal 2: Minta Revisi -->
     <x-confirm-modal
         id="requestRevisionModal"
         title="Ajukan Permintaan Revisi"
@@ -471,7 +460,6 @@
     </x-confirm-modal>
 @endif
 
-<!-- Modal 3: Ajukan Sengketa -->
 <x-confirm-modal
     id="openDisputeModal"
     title="Ajukan Sengketa (Dispute) ke Admin"
@@ -491,7 +479,6 @@
 
 @push('scripts')
 <script>
-    // 1. Hitung Mundur Deadline
     (function () {
         const box = document.getElementById('deadlineCountdownBox');
         const timerText = document.getElementById('countdownTimerText');
@@ -537,7 +524,6 @@
         setInterval(updateTimer, 1000);
     })();
 
-    // 2. Chat Workspace: Kirim AJAX & Polling Berkala
     (function () {
         const container = document.getElementById('workspaceChatContainer');
         if (!container) return;

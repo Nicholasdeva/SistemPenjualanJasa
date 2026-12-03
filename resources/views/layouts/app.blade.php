@@ -7,11 +7,9 @@
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
     <title>@hasSection('title') @yield('title') @else MarketplaceJasa @endif</title>
 
-    <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons 1.11.3 (Dikunci: Bootstrap 5, tidak dicampur Tailwind) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- Tema bersama (menimpa variabel Bootstrap, lihat public/css/theme.css) -->
     <link href="{{ asset('css/theme.css') }}?v={{ filemtime(public_path('css/theme.css')) }}" rel="stylesheet">
 
     @stack('styles')
@@ -34,7 +32,6 @@
 <body class="d-flex flex-column h-100 {{ $showSidebar ? 'has-sidebar-layout' : '' }}">
 
 @if ($showSidebar)
-    <!-- Bar mobile-only untuk buka sidebar (desktop tanpa header atas) -->
     <header class="d-lg-none bg-white border-bottom sticky-top px-3 py-2 d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
             <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#roleSidebarOffcanvas" aria-controls="roleSidebarOffcanvas" aria-label="Buka menu">
@@ -48,7 +45,6 @@
         <span class="badge {{ $roleLabel['class'] }}">{{ $roleLabel['text'] }}</span>
     </header>
 @elseif (! View::hasSection('hide_header'))
-    <!-- Top Navbar (halaman publik / tanpa sidebar) -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top app-navbar {{ View::hasSection('full_width') ? 'app-navbar-flat' : '' }}">
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{{ url('/') }}">
@@ -61,7 +57,6 @@
             </button>
 
             <div class="collapse navbar-collapse" id="mainNavbar">
-                <!-- Left Navbar Links (Berbeda per peran) -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
                     @unless (request()->routeIs('home'))
                         <li class="nav-item"><a class="nav-link nav-pill" href="{{ route('home') }}">Beranda</a></li>
@@ -69,7 +64,6 @@
                     @endunless
                 </ul>
 
-                <!-- Right Navbar Links -->
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     @auth
                         @if ($dashboardUrl && ! request()->routeIs($userRole . '.dashboard'))
@@ -135,11 +129,9 @@
     </nav>
 @endif
 
-<!-- Main Wrapper (Sidebar + Content) -->
 <div class="container-fluid flex-grow-1">
     <div class="row">
         @if ($showSidebar)
-            <!-- Sidebar Desktop & Offcanvas Mobile (Berbeda per peran: buyer, seller, admin) -->
             <aside class="col-lg-3 col-xl-2 d-none d-lg-flex flex-column app-sidebar py-3 px-2">
                 <a class="sidebar-brand" href="{{ url('/') }}">
                     <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" style="height:36px;width:auto;border-radius:9px;">
@@ -170,11 +162,9 @@
             </div>
         @endif
 
-        <!-- Main Content Area -->
         @php $fullWidth = View::hasSection('full_width'); @endphp
         <main class="{{ $fullWidth ? 'col-12 p-0' : ($showSidebar ? 'col-12 col-lg-9 col-xl-10 px-3 px-md-4 py-4' : 'col-12 py-4') }}">
             <div class="{{ $fullWidth || $showSidebar ? '' : 'container' }}">
-                <!-- Area Pesan Flash -->
                 @php $hasFlash = session()->hasAny(['status', 'success', 'error', 'warning', 'info']); @endphp
                 <div class="{{ $fullWidth && $hasFlash ? 'container pt-4' : '' }}">
                 @if (session('status'))

@@ -30,9 +30,7 @@
     <input type="hidden" name="service_package_id" value="{{ $selectedPackage['id'] }}">
 
     <div class="row g-4">
-        <!-- Kolom Kiri: Pilihan Paket & Form Brief Proyek -->
         <div class="col-lg-7">
-            <!-- Pilihan Paket -->
             <x-card title="1. Pilih Paket Layanan" subtitle="Klik salah satu paket untuk menyesuaikan cakupan kerja dan harga" icon="bi-layers-fill" class="mb-4">
                 <div class="row g-2">
                     @foreach ($packages as $pkgId => $pkg)
@@ -58,7 +56,6 @@
                 </div>
             </x-card>
 
-            <!-- Form Brief Proyek -->
             <x-card title="2. Brief &amp; Instruksi Proyek" subtitle="Jelaskan spesifikasi proyek sedetail mungkin agar hasil sesuai ekspektasi" icon="bi-file-earmark-text-fill">
                 <div class="mb-3">
                     <label for="project_brief" class="form-label fw-semibold">
@@ -107,10 +104,8 @@
             </x-card>
         </div>
 
-        <!-- Kolom Kanan: Ringkasan Paket & Rincian Biaya -->
         <div class="col-lg-5">
             <x-card title="Ringkasan Pesanan &amp; Biaya" icon="bi-receipt-cutoff" class="sticky-top" style="top: 80px;">
-                <!-- Info Jasa & Penjual -->
                 <div class="pb-3 mb-3 border-bottom">
                     <span class="badge bg-primary bg-opacity-10 text-primary mb-2">{{ $service['category'] }}</span>
                     <h5 class="fw-bold mb-1">{{ $service['title'] }}</h5>
@@ -123,7 +118,6 @@
                     </div>
                 </div>
 
-                <!-- Detail Paket Terpilih -->
                 <div class="mb-3 pb-3 border-bottom">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <span class="fw-semibold text-dark">Paket {{ $selectedPackage['tier_name'] }}</span>
@@ -139,7 +133,6 @@
                     </ul>
                 </div>
 
-                <!-- Rincian Biaya -->
                 <div class="mb-4">
                     <div class="d-flex justify-content-between small mb-2">
                         <span class="text-muted">Harga Paket ({{ $selectedPackage['tier_name'] }})</span>
@@ -155,7 +148,6 @@
                     </div>
                 </div>
 
-                <!-- Jaminan Escrow -->
                 <div class="alert alert-info small py-2 px-3 mb-3">
                     <div class="fw-semibold"><i class="bi bi-shield-fill-check me-1"></i>Perlindungan Escrow Aktif</div>
                     Dana sebesar <strong>Rp {{ number_format($totalPrice, 0, ',', '.') }}</strong> disimpan di rekening bersama platform dan baru diteruskan ke penjual setelah Anda menyetujui hasil kerja.

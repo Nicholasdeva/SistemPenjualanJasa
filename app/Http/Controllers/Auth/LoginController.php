@@ -35,7 +35,6 @@ class LoginController extends Controller
                     ->with('info', 'Selamat datang! Lengkapi data KTP dan rekening bank terlebih dahulu untuk proses verifikasi admin.');
             }
 
-            // /dashboard akan meneruskan ke dashboard sesuai role
             return redirect()->intended(route('dashboard'));
         }
 
