@@ -62,7 +62,7 @@
                             <td class="text-end text-nowrap">
                                 @can('start', $order)
                                     <form action="{{ route('seller.orders.start', $order) }}" method="POST" class="d-inline"
-                                          onsubmit="return confirm('Mulai kerjakan pesanan {{ $order->invoice_no }}?')">
+                                          data-confirm="Pesanan {{ $order->invoice_no }} akan berstatus Dikerjakan dan tenggat mulai berjalan." data-confirm-title="Mulai kerjakan pesanan?" data-confirm-ok="Ya, mulai" data-confirm-icon="bi-play-circle">
                                         @csrf
                                         @method('PATCH')
                                         <button class="btn btn-sm btn-primary">Mulai kerjakan</button>

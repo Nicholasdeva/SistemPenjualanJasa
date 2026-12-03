@@ -57,14 +57,14 @@
                             <td class="text-end text-nowrap">
                                 @if ($seller->isBlocked())
                                     <form method="POST" action="{{ route('admin.sellers.unblock', $seller) }}" class="d-inline"
-                                          onsubmit="return confirm('Buka blokir penjual ini?')">
+                                          data-confirm="Penjual bisa login lagi dan jasanya kembali tampil di katalog." data-confirm-title="Buka blokir penjual?" data-confirm-ok="Ya, buka blokir" data-confirm-icon="bi-unlock">
                                         @csrf @method('PATCH')
                                         <button class="btn btn-sm btn-outline-secondary">Buka blokir</button>
                                     </form>
                                 @elseif ($profile)
                                     @if ($profile->is_verified)
                                         <form method="POST" action="{{ route('admin.sellers.unverify', $seller) }}" class="d-inline"
-                                              onsubmit="return confirm('Cabut verifikasi penjual ini?')">
+                                              data-confirm="Jasa penjual ini tidak akan tampil di katalog sampai diverifikasi lagi." data-confirm-title="Cabut verifikasi?" data-confirm-ok="Ya, cabut" data-confirm-icon="bi-patch-minus">
                                             @csrf @method('PATCH')
                                             <button class="btn btn-sm btn-outline-danger">Cabut</button>
                                         </form>

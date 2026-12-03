@@ -175,12 +175,15 @@
         <div class="modal-dialog modal-dialog-centered">
             <form method="POST" action="{{ route('buyer.reports.store', $service->seller_id) }}" class="modal-content">
                 @csrf
-                <div class="modal-header">
-                    <h2 class="modal-title h6 fw-bold">Laporkan {{ $sellerName }}</h2>
+                <div class="modal-header gap-3">
+                    <span class="modal-ico"><i class="bi bi-flag"></i></span>
+                    <div class="modal-head-text flex-grow-1">
+                        <h2 class="modal-title">Laporkan {{ $sellerName }}</h2>
+                        <p class="modal-sub">Laporan dibaca admin. Penjual tidak melihat siapa pelapornya.</p>
+                    </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="small text-secondary">Laporan dibaca admin. Penjual tidak melihat siapa pelapornya.</p>
                     <div class="mb-3">
                         <label class="form-label small fw-semibold" for="reportReason">Alasan</label>
                         <select id="reportReason" name="reason" class="form-select @error('reason') is-invalid @enderror" required>
@@ -200,7 +203,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary">Kirim laporan</button>
                 </div>
             </form>

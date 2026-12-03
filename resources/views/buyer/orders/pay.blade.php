@@ -54,7 +54,7 @@
 
             @if (app()->environment('local'))
                 <form action="{{ route('buyer.orders.simulate-pay', $order->id) }}" method="POST" class="mt-3 pt-3 border-top"
-                      onsubmit="return confirm('Simulasi bayar hanya untuk demo lokal. Lanjutkan?');">
+                      data-confirm="Simulasi bayar hanya untuk demo lokal." data-confirm-title="Simulasikan pembayaran?" data-confirm-ok="Ya, simulasikan" data-confirm-icon="bi-credit-card">
                     @csrf
                     <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
                         <i class="bi bi-cash-coin me-1"></i>Simulasi Bayar (khusus lokal)

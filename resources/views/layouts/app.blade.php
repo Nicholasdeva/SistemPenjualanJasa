@@ -206,7 +206,58 @@
     </div>
 </footer>
 
+<!-- Pop-up konfirmasi global: dipakai form dengan atribut data-confirm -->
+<div class="modal fade" id="appConfirm" tabindex="-1" aria-labelledby="appConfirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header gap-3">
+                <span class="modal-ico"><i class="bi bi-shield-check" data-ac-icon></i></span>
+                <div class="modal-head-text flex-grow-1">
+                    <h5 class="modal-title" id="appConfirmTitle" data-ac-title>Konfirmasi tindakan</h5>
+                    <p class="modal-sub" data-ac-message></p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="pb-3"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" data-ac-ok>Ya, lanjutkan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+    const el = document.getElementById('appConfirm');
+    if (!el) return;
+    const modal = new bootstrap.Modal(el);
+    const q = (s) => el.querySelector(s);
+    let pending = null;
+
+    document.addEventListener('submit', (e) => {
+        const form = e.target;
+        if (!form.matches('form[data-confirm]') || form.dataset.confirmed === '1') return;
+        e.preventDefault();
+        pending = { form, submitter: e.submitter || null };
+        q('[data-ac-title]').textContent = form.dataset.confirmTitle || 'Konfirmasi tindakan';
+        q('[data-ac-message]').textContent = form.dataset.confirm;
+        q('[data-ac-ok]').textContent = form.dataset.confirmOk || 'Ya, lanjutkan';
+        q('[data-ac-icon]').className = 'bi ' + (form.dataset.confirmIcon || 'bi-shield-check');
+        modal.show();
+    });
+
+    q('[data-ac-ok]').addEventListener('click', () => {
+        if (!pending) return;
+        const { form, submitter } = pending;
+        pending = null;
+        form.dataset.confirmed = '1';
+        modal.hide();
+        form.requestSubmit ? form.requestSubmit(submitter) : form.submit();
+    });
+})();
+</script>
 @stack('scripts')
 </body>
 </html>

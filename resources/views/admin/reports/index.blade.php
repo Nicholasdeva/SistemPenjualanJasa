@@ -78,8 +78,12 @@
             <div class="modal-dialog modal-dialog-centered">
                 <form method="POST" action="{{ route('admin.reports.block', $report) }}" class="modal-content">
                     @csrf @method('PATCH')
-                    <div class="modal-header">
-                        <h2 class="modal-title h6 fw-bold">Blokir {{ $report->seller->name }}?</h2>
+                    <div class="modal-header gap-3">
+                        <span class="modal-ico"><i class="bi bi-slash-circle"></i></span>
+                        <div class="modal-head-text flex-grow-1">
+                            <h2 class="modal-title">Blokir {{ $report->seller->name }}?</h2>
+                            <p class="modal-sub">Tindakan ini langsung berlaku dan bisa dibuka lagi dari menu Penjual.</p>
+                        </div>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
                     <div class="modal-body">
@@ -95,8 +99,8 @@
                                   placeholder="Contoh: terbukti menipu pembeli pada pesanan INV-..."></textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger">Blokir akun</button>
+                        <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Ya, blokir akun</button>
                     </div>
                 </form>
             </div>

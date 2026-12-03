@@ -53,7 +53,7 @@
                         <td>{{ $counts[$category->id] ?? 0 }}</td>
                         <td class="text-end">
                             <form method="POST" action="{{ route('admin.categories.destroy', $category) }}"
-                                  class="d-inline" onsubmit="return confirm('Hapus kategori ini?')">
+                                  class="d-inline" data-confirm="Kategori ini akan dihapus dari daftar." data-confirm-title="Hapus kategori?" data-confirm-ok="Ya, hapus" data-confirm-icon="bi-trash3">
                                 @csrf @method('DELETE')
                                 <button class="btn btn-sm btn-outline-danger">Hapus</button>
                             </form>

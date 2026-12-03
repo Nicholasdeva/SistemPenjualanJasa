@@ -392,7 +392,7 @@
                 @elseif ($isSeller)
                     @if ($order->status === 'paid')
                         <form action="{{ route('seller.orders.start', $order->id) }}" method="POST"
-                              onsubmit="return confirm('Mulai kerjakan pesanan {{ $order->invoice_no }}?')">
+                              data-confirm="Pesanan {{ $order->invoice_no }} akan berstatus Dikerjakan dan tenggat mulai berjalan." data-confirm-title="Mulai kerjakan pesanan?" data-confirm-ok="Ya, mulai" data-confirm-icon="bi-play-circle">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="btn btn-primary fw-semibold w-100 d-flex align-items-center justify-content-center gap-2">
@@ -449,6 +449,7 @@
         method="POST"
         confirmText="Ya, Setujui & Selesaikan"
         variant="success"
+        icon="bi-check2-circle"
     />
 
     <!-- Modal 2: Minta Revisi -->
@@ -460,6 +461,7 @@
         method="POST"
         confirmText="Kirim Permintaan Revisi"
         variant="warning"
+        icon="bi-arrow-repeat"
     >
         <div class="mt-2">
             <label class="form-label small fw-semibold">Catatan Detail Revisi <span class="text-danger">*</span></label>
@@ -478,6 +480,7 @@
     method="POST"
     confirmText="Ajukan Sengketa"
     variant="danger"
+    icon="bi-flag"
 >
     <div class="mt-2">
         <label class="form-label small fw-semibold">Alasan Sengketa <span class="text-danger">*</span></label>

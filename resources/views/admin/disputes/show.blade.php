@@ -79,7 +79,7 @@
             <div class="card-body">
                 @if ($dispute->status === 'open')
                     <form action="{{ route('admin.disputes.resolve', $dispute) }}" method="POST"
-                          onsubmit="return confirm('Putusan tidak bisa diubah. Lanjutkan?')">
+                          data-confirm="Putusan tidak bisa diubah setelah disimpan." data-confirm-title="Simpan putusan sengketa?" data-confirm-ok="Ya, simpan putusan" data-confirm-icon="bi-hammer">
                         @csrf
                         @method('PATCH')
                         <div class="row g-2 mb-3">

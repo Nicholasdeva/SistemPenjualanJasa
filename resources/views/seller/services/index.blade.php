@@ -84,7 +84,7 @@
                                 <a href="{{ route('seller.services.edit', $service) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                                 @if ($service->orders_count === 0)
                                     <form action="{{ route('seller.services.destroy', $service) }}" method="POST" class="d-inline"
-                                          onsubmit="return confirm('Hapus jasa ini? Tindakan ini tidak bisa dibatalkan.')">
+                                          data-confirm="Tindakan ini tidak bisa dibatalkan." data-confirm-title="Hapus jasa?" data-confirm-ok="Ya, hapus" data-confirm-icon="bi-trash3">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-outline-danger">Hapus</button>

@@ -408,3 +408,36 @@ main h1.h4.fw-bold + p { font-size: .9rem; }
 .wordmark .wm-b { color: #0b0f19; }
 .wordmark.on-dark .wm-a { color: #8ab4ff; }
 .wordmark.on-dark .wm-b { color: #fff; }
+
+/* ---------- Modal / pop-up konfirmasi (seragam biru-putih) ---------- */
+.modal-backdrop.show { opacity: 1; background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); }
+.modal-content {
+    border: 0; border-radius: 1.1rem; overflow: hidden;
+    background: #fff; box-shadow: 0 24px 60px -18px rgba(15, 23, 42, .45);
+}
+.modal-content::before {
+    content: ""; display: block; height: 4px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+.modal-header { border-bottom: 0; padding: 1.4rem 1.5rem .25rem; align-items: flex-start; }
+.modal-header .btn-close { font-size: .75rem; opacity: .45; margin-top: .1rem; }
+.modal-header .btn-close:hover { opacity: .85; }
+.modal-title { color: var(--ink); font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.modal-body { padding: .6rem 1.5rem 1.25rem; color: var(--muted); }
+.modal-footer {
+    border-top: 1px solid #edf1f7; background: #f8fafd;
+    padding: .85rem 1.5rem; gap: .5rem;
+}
+.modal-footer > * { margin: 0; }
+.modal-footer .btn { border-radius: 999px; padding: .5rem 1.25rem; font-weight: 600; }
+.modal-footer .btn-cancel { background: #fff; border: 1px solid var(--line-strong); color: var(--ink-2); }
+.modal-footer .btn-cancel:hover { background: #fff; border-color: #2563eb; color: #2563eb; }
+.modal .form-control, .modal .form-select { border-radius: .65rem; }
+
+.modal-ico {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--brand-50); color: #2563eb; font-size: 1.25rem;
+}
+.modal-head-text { min-width: 0; }
+.modal-head-text .modal-sub { margin: .2rem 0 0; font-size: .9rem; color: var(--muted); font-weight: 400; }
