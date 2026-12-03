@@ -258,9 +258,11 @@
                         <h6 class="fw-semibold small text-uppercase text-muted mb-2">
                             <i class="bi bi-cloud-upload me-1"></i>Unggah Hasil Kerja (Khusus Penjual)
                         </h6>
-                        <div class="row g-2">
+                        <div class="row g-2 align-items-end">
                             <div class="col-md-5">
+                                <label for="delivery_file" class="form-label small fw-semibold mb-1">File hasil kerja <span class="text-danger">*</span></label>
                                 <input type="file"
+                                       id="delivery_file"
                                        name="delivery_file"
                                        accept=".jpg,.jpeg,.png,.webp,.pdf,.zip,.docx"
                                        class="form-control form-control-sm @error('delivery_file') is-invalid @enderror"
@@ -270,7 +272,9 @@
                                 @enderror
                             </div>
                             <div class="col-md-5">
+                                <label for="delivery_note" class="form-label small fw-semibold mb-1">Catatan pengiriman <span class="text-danger">*</span></label>
                                 <input type="text"
+                                       id="delivery_note"
                                        name="delivery_note"
                                        value="{{ old('delivery_note') }}"
                                        class="form-control form-control-sm @error('delivery_note') is-invalid @enderror"

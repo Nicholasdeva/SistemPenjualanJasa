@@ -179,7 +179,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold" for="reportReason">Alasan</label>
+                        <label class="form-label small fw-semibold" for="reportReason">Alasan <span class="text-danger">*</span></label>
                         <select id="reportReason" name="reason" class="form-select @error('reason') is-invalid @enderror" required>
                             <option value="" disabled @selected(! old('reason'))>Pilih alasan</option>
                             @foreach (\App\Models\SellerReport::REASONS as $key => $label)
@@ -189,7 +189,7 @@
                         @error('reason')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div>
-                        <label class="form-label small fw-semibold" for="reportDesc">Ceritakan masalahnya</label>
+                        <label class="form-label small fw-semibold" for="reportDesc">Ceritakan masalahnya <span class="text-danger">*</span></label>
                         <textarea id="reportDesc" name="description" rows="4" maxlength="1000" required
                                   class="form-control @error('description') is-invalid @enderror"
                                   placeholder="Minimal 20 karakter. Sebutkan nomor pesanan bila ada.">{{ old('description') }}</textarea>

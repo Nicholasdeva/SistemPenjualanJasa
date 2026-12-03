@@ -28,7 +28,7 @@
 
                 <form action="{{ route('seller.withdrawals.store') }}" method="POST">
                     @csrf
-                    <label for="amount" class="form-label small fw-semibold">Nominal penarikan</label>
+                    <label for="amount" class="form-label small fw-semibold">Nominal penarikan <span class="text-danger">*</span></label>
                     <div class="input-group mb-1 has-validation">
                         <span class="input-group-text">Rp</span>
                         <input type="number" id="amount" name="amount" min="10000" step="1000"

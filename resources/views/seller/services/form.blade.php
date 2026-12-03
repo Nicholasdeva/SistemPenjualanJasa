@@ -43,14 +43,14 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="mb-3">
-                        <label for="title" class="form-label small fw-semibold">Judul</label>
+                        <label for="title" class="form-label small fw-semibold">Judul <span class="text-danger">*</span></label>
                         <input type="text" id="title" name="title" maxlength="120" class="form-control @error('title') is-invalid @enderror"
                                value="{{ old('title', $service->title ?? '') }}" placeholder="Contoh: Desain Logo Minimalis untuk UMKM" required>
                         @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="mb-3">
-                        <label for="category_id" class="form-label small fw-semibold">Kategori</label>
+                        <label for="category_id" class="form-label small fw-semibold">Kategori <span class="text-danger">*</span></label>
                         <select id="category_id" name="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
                             <option value="" disabled @selected(! old('category_id', $service->category_id ?? null))>Pilih kategori</option>
                             @foreach ($categories as $cat)
@@ -63,7 +63,7 @@
                     </div>
 
                     <div>
-                        <label for="description" class="form-label small fw-semibold">Deskripsi</label>
+                        <label for="description" class="form-label small fw-semibold">Deskripsi <span class="text-danger">*</span></label>
                         <textarea id="description" name="description" rows="6" class="form-control @error('description') is-invalid @enderror"
                                   placeholder="Jelaskan apa yang pembeli dapatkan dari jasa ini." required>{{ old('description', $service->description ?? '') }}</textarea>
                         @error('description')
@@ -96,7 +96,7 @@
                             <input type="hidden" name="packages[{{ $i }}][tier_name]" value="{{ $tier }}">
                             <div class="row g-3">
                                 <div class="col-md-4">
-                                    <label class="form-label small fw-semibold">Harga</label>
+                                    <label class="form-label small fw-semibold">Harga @if ($tier === 'Basic')<span class="text-danger">*</span>@endif</label>
                                     <div class="input-group has-validation">
                                         <span class="input-group-text">Rp</span>
                                         <input type="number" min="1" step="1000" name="packages[{{ $i }}][price]"
@@ -106,7 +106,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label small fw-semibold">Lama pengerjaan</label>
+                                    <label class="form-label small fw-semibold">Lama pengerjaan @if ($tier === 'Basic')<span class="text-danger">*</span>@endif</label>
                                     <div class="input-group has-validation">
                                         <input type="number" min="1" name="packages[{{ $i }}][delivery_days]"
                                                class="form-control @error("packages.$i.delivery_days") is-invalid @enderror"
@@ -116,7 +116,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label small fw-semibold">Kuota revisi</label>
+                                    <label class="form-label small fw-semibold">Kuota revisi @if ($tier === 'Basic')<span class="text-danger">*</span>@endif</label>
                                     <div class="input-group has-validation">
                                         <input type="number" min="0" name="packages[{{ $i }}][revision_limit]"
                                                class="form-control @error("packages.$i.revision_limit") is-invalid @enderror"
@@ -168,7 +168,7 @@
 
             <div class="card">
                 <div class="card-body p-4">
-                    <label class="form-label small fw-semibold">Status</label>
+                    <label class="form-label small fw-semibold">Status <span class="text-danger">*</span></label>
                     <div class="row g-2 mb-2">
                         <div class="col-6">
                             <input type="radio" class="btn-check" name="status" id="status-published" value="published" @checked($status === 'published')>

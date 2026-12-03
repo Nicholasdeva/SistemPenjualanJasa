@@ -12,7 +12,7 @@
     @csrf
 
     <div class="field">
-        <label for="email">Email</label>
+        <label for="email">Email <span class="text-danger">*</span></label>
         <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" required autofocus>
         @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -20,7 +20,7 @@
 
     <div class="field">
         <div class="d-flex justify-content-between align-items-baseline">
-            <label for="password">Password</label>
+            <label for="password">Password <span class="text-danger">*</span></label>
             <a href="{{ route('password.request') }}" class="link-sub">Lupa password?</a>
         </div>
         <div class="pw-wrap">

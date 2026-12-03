@@ -17,20 +17,20 @@
                     @method('PUT')
 
                     <div class="mb-3">
-                        <label for="ktp_number" class="form-label small fw-semibold">Nomor KTP</label>
+                        <label for="ktp_number" class="form-label small fw-semibold">Nomor KTP <span class="text-danger">*</span></label>
                         <input type="text" id="ktp_number" name="ktp_number" class="form-control @error('ktp_number') is-invalid @enderror"
                                value="{{ old('ktp_number', $profile->ktp_number) }}" placeholder="16 digit NIK" inputmode="numeric" maxlength="20" autocomplete="off">
                         @error('ktp_number')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="row g-3 mb-4">
                         <div class="col-md-5">
-                            <label for="bank_name" class="form-label small fw-semibold">Nama bank</label>
+                            <label for="bank_name" class="form-label small fw-semibold">Nama bank <span class="text-danger">*</span></label>
                             <input type="text" id="bank_name" name="bank_name" class="form-control @error('bank_name') is-invalid @enderror"
                                    value="{{ old('bank_name', $profile->bank_name) }}" placeholder="Contoh: BCA">
                             @error('bank_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-md-7">
-                            <label for="bank_account" class="form-label small fw-semibold">Nomor rekening</label>
+                            <label for="bank_account" class="form-label small fw-semibold">Nomor rekening <span class="text-danger">*</span></label>
                             <input type="text" id="bank_account" name="bank_account" class="form-control @error('bank_account') is-invalid @enderror"
                                    value="{{ old('bank_account', $profile->bank_account) }}" inputmode="numeric" maxlength="25" autocomplete="off">
                             @error('bank_account')<div class="invalid-feedback">{{ $message }}</div>@enderror

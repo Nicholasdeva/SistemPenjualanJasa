@@ -14,7 +14,7 @@
     @csrf
 
     <div class="field">
-        <label>Saya ingin</label>
+        <label>Saya ingin <span class="text-danger">*</span></label>
         <div class="role-pick">
             <input type="radio" name="role" id="role-buyer" value="buyer" @checked($selectedRole === 'buyer')>
             <label for="role-buyer">
@@ -32,21 +32,21 @@
     </div>
 
     <div class="field">
-        <label for="name">Nama lengkap</label>
+        <label for="name">Nama lengkap <span class="text-danger">*</span></label>
         <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"
                value="{{ old('name') }}" placeholder="Nama sesuai KTP" autocomplete="name" required>
         @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="field">
-        <label for="email">Email</label>
+        <label for="email">Email <span class="text-danger">*</span></label>
         <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" required>
         @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
 
     <div class="field">
-        <label for="password">Password</label>
+        <label for="password">Password <span class="text-danger">*</span></label>
         <div class="pw-wrap">
             <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password"
                    placeholder="Minimal 8 karakter" autocomplete="new-password" required>
@@ -56,7 +56,7 @@
     </div>
 
     <div class="field mb-4">
-        <label for="password_confirmation">Ulangi password</label>
+        <label for="password_confirmation">Ulangi password <span class="text-danger">*</span></label>
         <div class="pw-wrap">
             <input type="password" class="form-control" id="password_confirmation" name="password_confirmation"
                    placeholder="Ketik ulang password" autocomplete="new-password" required>
