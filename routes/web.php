@@ -68,9 +68,11 @@ Route::middleware(['auth', 'role:buyer'])
         Route::post('orders/{order}/snap-token', [PaymentController::class, 'snapToken'])->name('orders.snap-token');
         Route::post('orders/{order}/sync-payment', [PaymentController::class, 'sync'])->name('orders.sync-payment');
         Route::post('orders/{order}/simulate-pay', [PaymentController::class, 'simulatePay'])->name('orders.simulate-pay');
+        Route::patch('orders/{order}/cancel', [Buyer\OrderController::class, 'cancel'])->name('orders.cancel');
 
-        Route::get('orders/{order?}/review', [Buyer\ReviewController::class, 'create'])->name('reviews.create');
-        Route::post('orders/{order?}/review', [Buyer\ReviewController::class, 'store'])->name('reviews.store');
+        Route::get('orders/review', fn () => redirect()->route('buyer.reviews.index'));
+        Route::get('orders/{order}/review', [Buyer\ReviewController::class, 'create'])->name('reviews.create');
+        Route::post('orders/{order}/review', [Buyer\ReviewController::class, 'store'])->name('reviews.store');
     });
 
 Route::middleware(['auth', 'role:buyer,seller'])

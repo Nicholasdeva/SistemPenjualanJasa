@@ -8,7 +8,7 @@
     .countdown > div { background: #fff; border: 1px solid #dfe5ee; border-radius: .6rem; padding: .45rem 0; }
     .countdown b { display: block; font-size: 1.35rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: #0b0f19; }
     .countdown small { font-size: .68rem; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
-    @media (min-width: 992px) { .ws-side { position: sticky; top: 84px; } }
+    @media (min-width: 992px) { .ws-side { position: sticky; top: 24px; } }
 </style>
 @endpush
 

@@ -13,7 +13,10 @@ class OrderPolicy
      */
     public function view(User $user, Order $order): bool
     {
-        return $user->id === $order->buyer_id || $this->isSeller($user, $order);
+        $hasWorkspace = in_array($order->status, Order::WORKSPACE_STATUSES, true)
+            || ($order->status === 'cancelled' && $order->workspace()->exists());
+
+        return $hasWorkspace && ($user->id === $order->buyer_id || $this->isSeller($user, $order));
     }
 
     /**
