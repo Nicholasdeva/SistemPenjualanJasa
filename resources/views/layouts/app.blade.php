@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}?v={{ filemtime(public_path('images/favicon.png')) }}">
     <title>@hasSection('title') @yield('title') @else MarketplaceJasa @endif</title>
 
     <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons 1.11.3 (Dikunci: Bootstrap 5, tidak dicampur Tailwind) -->
@@ -41,7 +41,7 @@
         @endif
 
         <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.png') }}" alt="" class="brand-logo" style="height:40px;width:auto;border-radius:10px;">
+            <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" class="brand-logo" style="height:40px;width:auto;border-radius:10px;">
             <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
 
         </a>
@@ -53,14 +53,10 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
             <!-- Left Navbar Links (Berbeda per peran) -->
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
-                <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a></li>
                 @unless (request()->routeIs('home'))
-                <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ route('catalog') }}">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill" href="{{ route('home') }}">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ route('catalog') }}">Katalog</a></li>
                 @endunless
-                @if (request()->routeIs('home'))
-                    <li class="nav-item"><a class="nav-link nav-pill" href="#cara-kerja">Cara Kerja</a></li>
-                    <li class="nav-item"><a class="nav-link nav-pill" href="#faq">FAQ</a></li>
-                @endif
             </ul>
 
             <!-- Right Navbar Links -->
@@ -197,7 +193,7 @@
     <div class="container-fluid px-4">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo.png') }}" alt="" style="height:26px;width:auto;border-radius:7px;">
+                <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" style="height:26px;width:auto;border-radius:7px;">
                 <span><strong><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span></strong> &copy; {{ date('Y') }}</span>
             </div>
             <div class="d-flex align-items-center gap-3">

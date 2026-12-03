@@ -21,8 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-    /* ---------- Tipografi (khusus isi beranda, navbar tidak diubah) ---------- */
+    <style>
+        html { scroll-behavior: smooth; }
+        #jasa-populer { scroll-margin-top: 84px; }
+        /* ---------- Tipografi (khusus isi beranda, navbar tidak diubah) ---------- */
     main { --bs-body-font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; font-family: var(--bs-body-font-family); }
     main h1, main h2, main h3, main .sec-title, main .stats-bar .num, main .step-num { font-family: inherit; letter-spacing: 0; }
     main .stats-bar .num { font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -128,15 +130,6 @@
     }
 
 
-    /* ---------- Kategori populer ---------- */
-    .cat-strip { border-bottom: 1px solid #dfe5ee; background: #fff; }
-    .cat-strip .lbl { font-size: .8rem; color: #64748b; font-weight: 600; white-space: nowrap; }
-    .cat-strip a {
-        font-size: .88rem; font-weight: 600; color: #334155; text-decoration: none;
-        padding: .3rem .85rem; border: 1px solid #dfe5ee; border-radius: 999px; white-space: nowrap; background: #fff;
-    }
-    .cat-strip a:hover { border-color: #2563eb; color: #2563eb; }
-
 </style>
 @endpush
 
@@ -160,7 +153,7 @@
             </p>
 
             <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
+                <a href="#jasa-populer" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                 @guest
                     <a href="{{ route('register', ['role' => 'seller']) }}" class="btn btn-outline-secondary btn-pill">Mulai Jualan</a>
                 @endguest
@@ -189,19 +182,31 @@
 </div>
 </section>
 
-{{-- ================= KATEGORI POPULER ================= --}}
-@if ($categories->isNotEmpty())
-<section class="cat-strip py-3">
-    <div class="container d-flex flex-wrap align-items-center gap-2">
-        <span class="lbl">Kategori populer</span>
-        @foreach ($categories->take(8) as $cat)
-            <a href="{{ route('catalog', ['category' => $cat->slug]) }}">{{ $cat->name }}</a>
-        @endforeach
-    </div>
-</section>
-@endif
-
 <div class="container">
+
+{{-- ================= JASA POPULER ================= --}}
+<section id="jasa-populer" class="py-5">
+    <div class="mb-4">
+        <h2 class="sec-title">Jasa populer</h2>
+        <p class="sec-sub">Pilihan jasa digital yang paling banyak diminati dari penjual terverifikasi.</p>
+    </div>
+
+    @if ($services->isEmpty())
+        <x-empty-state
+            title="Belum ada jasa populer"
+            description="Jasa dari penjual terverifikasi akan tampil di sini."
+            icon="bi-stars"
+        />
+    @else
+        <div class="row g-3">
+            @foreach ($services as $service)
+                <div class="col-md-6 col-lg-4">
+                    @include('public.partials.service-card', ['service' => $service])
+                </div>
+            @endforeach
+        </div>
+    @endif
+</section>
 
 {{-- ================= CARA KERJA ================= --}}
 <section id="cara-kerja" class="py-5">

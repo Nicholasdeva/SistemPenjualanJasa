@@ -30,7 +30,10 @@ class HomeController extends Controller
                 ->visibleInCatalog()
                 ->with(['seller:id,name', 'category:id,name', 'packages' => fn ($q) => $q->orderBy('price')])
                 ->withAvg('reviews', 'rating')
-                ->withCount('reviews')
+                ->withCount(['reviews', 'orders'])
+                ->orderByDesc('orders_count')
+                ->orderByDesc('reviews_count')
+                ->orderByDesc('reviews_avg_rating')
                 ->latest()
                 ->take(6)
                 ->get();
