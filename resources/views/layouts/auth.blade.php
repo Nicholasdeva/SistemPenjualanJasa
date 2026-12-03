@@ -23,13 +23,13 @@
         }
         .auth-hero-inner { position: relative; z-index: 1; height: 100%; min-height: 0; padding: 2rem 3rem; display: flex; flex-direction: column; justify-content: space-between; }
         .auth-back {
-            display: inline-flex; align-self: flex-start; align-items: center; gap: .5rem;
-            text-decoration: none; font-size: .92rem; font-weight: 600; color: #0f172a;
-            background: #fff; padding: .5rem 1.05rem; border-radius: 999px;
-            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, .45);
-            transition: background-color .15s, transform .15s;
+            display: inline-flex; align-self: flex-start; align-items: center; gap: .45rem;
+            text-decoration: none; font-size: .88rem; font-weight: 600; color: #fff;
+            background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3);
+            padding: .45rem 1rem; border-radius: 999px; backdrop-filter: blur(6px);
+            transition: background-color .15s, border-color .15s, transform .15s;
         }
-        .auth-back:hover { background: #f8fafc; color: #0f172a; transform: translateX(-2px); }
+        .auth-back:hover { background: rgba(255,255,255,.26); border-color: rgba(255,255,255,.45); color: #fff; transform: translateX(-2px); }
         .auth-back-dark {
             display: inline-flex; align-items: center; gap: .45rem;
             font-size: .9rem; font-weight: 600; color: #334155; text-decoration: none;

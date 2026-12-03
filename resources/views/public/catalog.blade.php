@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', 'Katalog Jasa')
-@section('hide_sidebar', true)
 
 @section('content')
 <div class="mb-4">

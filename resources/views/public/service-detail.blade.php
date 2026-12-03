@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', $service->title)
-@section('hide_sidebar', true)
 
 @php
     $user = auth()->user();

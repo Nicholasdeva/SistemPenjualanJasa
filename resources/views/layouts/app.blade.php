@@ -16,8 +16,6 @@
 
     @stack('styles')
 </head>
-<body class="d-flex flex-column h-100">
-
 @php
     $currentUser = auth()->user();
     $userRole = $currentUser->role ?? null;
@@ -33,107 +31,126 @@
     // Langsung ke dashboard sesuai peran, tanpa lewat redirect /dashboard
     $dashboardUrl = $userRole && Route::has($userRole . '.dashboard') ? route($userRole . '.dashboard') : null;
 @endphp
+<body class="d-flex flex-column h-100 {{ $showSidebar ? 'has-sidebar-layout' : '' }}">
 
-<!-- Top Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top app-navbar {{ View::hasSection('full_width') ? 'app-navbar-flat' : '' }}">
-    <div class="container-fluid px-3 px-lg-4">
-        @if ($showSidebar)
-            <button class="btn btn-outline-secondary btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#roleSidebarOffcanvas" aria-controls="roleSidebarOffcanvas">
+@if ($showSidebar)
+    <!-- Bar mobile-only untuk buka sidebar (desktop tanpa header atas) -->
+    <header class="d-lg-none bg-white border-bottom sticky-top px-3 py-2 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#roleSidebarOffcanvas" aria-controls="roleSidebarOffcanvas" aria-label="Buka menu">
                 <i class="bi bi-list fs-5"></i>
             </button>
-        @endif
+            <a class="navbar-brand d-flex align-items-center gap-2 mb-0 text-decoration-none" href="{{ url('/') }}">
+                <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" style="height:34px;width:auto;border-radius:8px;">
+                <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
+            </a>
+        </div>
+        <span class="badge {{ $roleLabel['class'] }}">{{ $roleLabel['text'] }}</span>
+    </header>
+@else
+    <!-- Top Navbar (halaman publik / tanpa sidebar) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top app-navbar {{ View::hasSection('full_width') ? 'app-navbar-flat' : '' }}">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{{ url('/') }}">
+                <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" class="brand-logo" style="height:40px;width:auto;border-radius:10px;">
+                <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
+            </a>
 
-        <a class="navbar-brand d-flex align-items-center gap-2 me-lg-4" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" class="brand-logo" style="height:40px;width:auto;border-radius:10px;">
-            <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        </a>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <!-- Left Navbar Links (Berbeda per peran) -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
+                    @unless (request()->routeIs('home'))
+                        <li class="nav-item"><a class="nav-link nav-pill" href="{{ route('home') }}">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ route('catalog') }}">Katalog</a></li>
+                    @endunless
+                </ul>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <!-- Left Navbar Links (Berbeda per peran) -->
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2 align-items-lg-center">
-                @unless (request()->routeIs('home'))
-                    <li class="nav-item"><a class="nav-link nav-pill" href="{{ route('home') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link nav-pill {{ request()->routeIs('catalog*') ? 'active' : '' }}" href="{{ route('catalog') }}">Katalog</a></li>
-                @endunless
-            </ul>
-
-            <!-- Right Navbar Links -->
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
-                @auth
-                    @if ($dashboardUrl && ! request()->routeIs($userRole . '.dashboard'))
-                        <li class="nav-item">
-                            <a class="btn btn-primary btn-pill" href="{{ $dashboardUrl }}">
-                                <i class="bi bi-grid-1x2 me-1"></i>Dashboard
-                            </a>
-                        </li>
-                    @endif
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span class="avatar-circle">{{ strtoupper(substr($currentUser->name, 0, 1)) }}</span>
-                            <span>{{ $currentUser->name }}</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li class="px-3 py-2 border-bottom">
-                                <div class="fw-semibold small">{{ $currentUser->name }}</div>
-                                <div class="text-muted" style="font-size: 0.78rem;">{{ $currentUser->email }}</div>
-                                <span class="badge {{ $roleLabel['class'] }} mt-1">{{ $roleLabel['text'] }}</span>
-                            </li>
-                            <li>
-                                <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
-                                    <i class="bi bi-person-gear me-2"></i>Edit Profil
+                <!-- Right Navbar Links -->
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    @auth
+                        @if ($dashboardUrl && ! request()->routeIs($userRole . '.dashboard'))
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-pill" href="{{ $dashboardUrl }}">
+                                    <i class="bi bi-grid-1x2 me-1"></i>Dashboard
                                 </a>
                             </li>
-                            @if ($userRole === 'seller')
+                        @endif
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="avatar-circle">{{ strtoupper(substr($currentUser->name, 0, 1)) }}</span>
+                                <span>{{ $currentUser->name }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li class="px-3 py-2 border-bottom">
+                                    <div class="fw-semibold small">{{ $currentUser->name }}</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">{{ $currentUser->email }}</div>
+                                    <span class="badge {{ $roleLabel['class'] }} mt-1">{{ $roleLabel['text'] }}</span>
+                                </li>
                                 <li>
-                                    <a class="dropdown-item py-2" href="{{ route('seller.profile.edit') }}">
-                                        <i class="bi bi-person-badge me-2"></i>Profil & Rekening
+                                    <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
+                                        <i class="bi bi-person-gear me-2"></i>Edit Profil
                                     </a>
                                 </li>
-                            @elseif ($userRole === 'buyer')
+                                @if ($userRole === 'seller')
+                                    <li>
+                                        <a class="dropdown-item py-2" href="{{ route('seller.profile.edit') }}">
+                                            <i class="bi bi-person-badge me-2"></i>Profil & Rekening
+                                        </a>
+                                    </li>
+                                @elseif ($userRole === 'buyer')
+                                    <li>
+                                        <a class="dropdown-item py-2" href="{{ route('buyer.orders.index') }}">
+                                            <i class="bi bi-bag-check me-2"></i>Pesanan Saya
+                                        </a>
+                                    </li>
+                                @endif
+                                <li><hr class="dropdown-divider my-1"></li>
                                 <li>
-                                    <a class="dropdown-item py-2" href="{{ route('buyer.orders.index') }}">
-                                        <i class="bi bi-bag-check me-2"></i>Pesanan Saya
-                                    </a>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger py-2">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                        </button>
+                                    </form>
                                 </li>
-                            @endif
-                            <li><hr class="dropdown-divider my-1"></li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item text-danger py-2">
-                                        <i class="bi bi-box-arrow-right me-2"></i>Logout
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
-                    </li>
-                @else
-                    <li class="nav-item">
-                        <a class="nav-link nav-pill" href="{{ route('login') }}">Masuk</a>
-                    </li>
-                    @if (Route::has('register'))
-                        <li class="nav-item">
-                            <a class="btn btn-primary btn-pill" href="{{ route('register') }}">Daftar gratis</a>
+                            </ul>
                         </li>
-                    @endif
-                @endauth
-            </ul>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link nav-pill" href="{{ route('login') }}">Masuk</a>
+                        </li>
+                        @if (Route::has('register'))
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-pill" href="{{ route('register') }}">Daftar gratis</a>
+                            </li>
+                        @endif
+                    @endauth
+                </ul>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
+@endif
 
 <!-- Main Wrapper (Sidebar + Content) -->
 <div class="container-fluid flex-grow-1">
     <div class="row">
         @if ($showSidebar)
             <!-- Sidebar Desktop & Offcanvas Mobile (Berbeda per peran: buyer, seller, admin) -->
-            <aside class="col-lg-3 col-xl-2 d-none d-lg-block app-sidebar py-3 px-2">
-                @include('layouts.partials.sidebar-menu', ['userRole' => $userRole])
+            <aside class="col-lg-3 col-xl-2 d-none d-lg-flex flex-column app-sidebar py-3 px-2">
+                <a class="sidebar-brand" href="{{ url('/') }}">
+                    <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" style="height:36px;width:auto;border-radius:9px;">
+                    <span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span>
+                </a>
+
+                <div class="flex-grow-1">
+                    @include('layouts.partials.sidebar-menu', ['userRole' => $userRole])
+                </div>
+
+                @include('layouts.partials.sidebar-account', ['currentUser' => $currentUser, 'roleLabel' => $roleLabel])
             </aside>
 
             <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="roleSidebarOffcanvas" aria-labelledby="roleSidebarOffcanvasLabel">
@@ -143,8 +160,12 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                 </div>
-                <div class="offcanvas-body app-sidebar p-2">
-                    @include('layouts.partials.sidebar-menu', ['userRole' => $userRole])
+                <div class="offcanvas-body app-sidebar d-flex flex-column p-2">
+                    <div class="flex-grow-1">
+                        @include('layouts.partials.sidebar-menu', ['userRole' => $userRole])
+                    </div>
+
+                    @include('layouts.partials.sidebar-account', ['currentUser' => $currentUser, 'roleLabel' => $roleLabel])
                 </div>
             </div>
         @endif
@@ -193,19 +214,9 @@
     </div>
 </div>
 
-<!-- Footer -->
-<footer class="app-footer mt-auto py-4">
-    <div class="container-fluid px-4">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted gap-2">
-            <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('images/logo.png') }}?v={{ filemtime(public_path('images/logo.png')) }}" alt="MaJa" style="height:26px;width:auto;border-radius:7px;">
-                <span><strong><span class="wordmark"><span class="wm-a">Marketplace</span><span class="wm-b">Jasa</span></span></strong> &copy; {{ date('Y') }}</span>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-                <span><i class="bi bi-shield-check text-primary me-1"></i>Transaksi aman dengan escrow</span>            </div>
-        </div>
-    </div>
-</footer>
+@unless ($showSidebar)
+    @include('layouts.partials.footer')
+@endunless
 
 <!-- Pop-up konfirmasi global: dipakai form dengan atribut data-confirm -->
 <div class="modal fade" id="appConfirm" tabindex="-1" aria-labelledby="appConfirmTitle" aria-hidden="true">

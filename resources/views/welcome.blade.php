@@ -154,11 +154,11 @@
 
             <div class="d-flex flex-wrap gap-2">
                 @guest
-                    <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
+                    <a href="#jasa-populer" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                     <a href="{{ route('register', ['role' => 'seller']) }}" class="btn btn-outline-secondary btn-pill">Mulai Jualan</a>
                 @else
                     @if (auth()->user()->role === 'buyer')
-                        <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
+                        <a href="#jasa-populer" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                     @elseif (auth()->user()->role === 'seller')
                         <a href="{{ route('seller.services.create') }}" class="btn btn-primary btn-pill">Tambah Jasa</a>
                     @endif
@@ -331,3 +331,16 @@
 @endguest
 
 @endsection
+
+@push('scripts')
+<script>
+document.querySelectorAll('a[href="#jasa-populer"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+        const target = document.getElementById('jasa-populer');
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+@endpush
