@@ -29,6 +29,9 @@
         'admin'  => ['text' => 'Admin', 'class' => 'text-bg-warning'],
         default  => ['text' => 'Pengunjung', 'class' => 'text-bg-secondary'],
     };
+
+    // Langsung ke dashboard sesuai peran, tanpa lewat redirect /dashboard
+    $dashboardUrl = $userRole && Route::has($userRole . '.dashboard') ? route($userRole . '.dashboard') : null;
 @endphp
 
 <!-- Top Navbar -->
@@ -66,6 +69,13 @@
             <!-- Right Navbar Links -->
             <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                 @auth
+                    @if ($dashboardUrl && ! request()->routeIs($userRole . '.dashboard'))
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-pill" href="{{ $dashboardUrl }}">
+                                <i class="bi bi-grid-1x2 me-1"></i>Dashboard
+                            </a>
+                        </li>
+                    @endif
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="avatar-circle">{{ strtoupper(substr($currentUser->name, 0, 1)) }}</span>
@@ -78,7 +88,7 @@
                                 <span class="badge {{ $roleLabel['class'] }} mt-1">{{ $roleLabel['text'] }}</span>
                             </li>
                             <li>
-                                <a class="dropdown-item py-2" href="{{ route('dashboard') }}">
+                                <a class="dropdown-item py-2" href="{{ $dashboardUrl ?? route('dashboard') }}">
                                     <i class="bi bi-speedometer2 me-2"></i>Dashboard Saya
                                 </a>
                             </li>

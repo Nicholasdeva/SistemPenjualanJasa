@@ -160,9 +160,18 @@
             </p>
 
             <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                 @guest
+                    <a href="{{ route('catalog') }}" class="btn btn-primary btn-pill">Jelajahi Jasa</a>
                     <a href="{{ route('register', ['role' => 'seller']) }}" class="btn btn-outline-secondary btn-pill">Mulai Jualan</a>
+                @else
+                    <a href="{{ route(auth()->user()->role . '.dashboard') }}" class="btn btn-primary btn-pill">
+                        <i class="bi bi-grid-1x2 me-1"></i>Buka Dashboard
+                    </a>
+                    @if (auth()->user()->role === 'buyer')
+                        <a href="{{ route('catalog') }}" class="btn btn-outline-secondary btn-pill">Jelajahi Jasa</a>
+                    @elseif (auth()->user()->role === 'seller')
+                        <a href="{{ route('seller.services.create') }}" class="btn btn-outline-secondary btn-pill">Tambah Jasa</a>
+                    @endif
                 @endguest
             </div>
         </div>
@@ -241,7 +250,9 @@
                 @guest
                     <a href="{{ route('register', ['role' => 'buyer']) }}" class="btn btn-primary">Daftar sebagai pembeli</a>
                 @else
-                    <a href="{{ route('catalog') }}" class="btn btn-outline-primary">Cari jasa</a>
+                    @if (auth()->user()->role === 'buyer')
+                        <a href="{{ route('catalog') }}" class="btn btn-outline-primary">Cari jasa</a>
+                    @endif
                 @endguest
             </div>
         </div>
@@ -310,7 +321,7 @@
             </div>
             <div class="col-lg-4 text-lg-end">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-light btn-pill btn-lg text-primary">Buka dashboard</a>
+                    <a href="{{ route(auth()->user()->role . '.dashboard') }}" class="btn btn-light btn-pill btn-lg text-primary">Buka dashboard</a>
                 @else
                     <a href="{{ route('register') }}" class="btn btn-light btn-pill btn-lg text-primary">Daftar gratis</a>
                 @endauth
