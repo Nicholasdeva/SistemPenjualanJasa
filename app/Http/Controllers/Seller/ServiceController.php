@@ -30,6 +30,11 @@ class ServiceController extends Controller
 
     public function create()
     {
+        if (! auth()->user()->isVerifiedSeller()) {
+            return redirect()->route('seller.services.index')
+                ->with('warning', 'Akun penjual Anda belum diverifikasi admin, sehingga belum dapat menambahkan jasa.');
+        }
+
         Gate::authorize('create', Service::class);
 
         $categories = Category::orderBy('name')->get();

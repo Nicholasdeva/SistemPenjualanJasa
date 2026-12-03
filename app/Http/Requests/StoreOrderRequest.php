@@ -57,13 +57,10 @@ class StoreOrderRequest extends FormRequest
                 return;
             }
 
-            // Pengecekan visibleInCatalog() dikomentari/dihapus agar simulasi checkout aman dari error status
-            /*
             $visible = Service::visibleInCatalog()->whereKey($service->id)->exists();
             if (! $visible) {
                 $validator->errors()->add('service_package_id', 'Jasa ini sedang tidak tersedia untuk dipesan.');
             }
-            */
         });
     }
 }

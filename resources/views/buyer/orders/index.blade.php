@@ -96,6 +96,12 @@
                                         <x-button :href="route('buyer.orders.pay', $order->id)" variant="success" size="sm" icon="bi-cash-coin">
                                             Bayar Sekarang
                                         </x-button>
+                                        <form action="{{ route('buyer.orders.cancel', $order->id) }}" method="POST" class="d-inline"
+                                              data-confirm="Pesanan {{ $order->invoice_no }} akan dibatalkan dan tidak bisa dibayar lagi." data-confirm-title="Batalkan pesanan?" data-confirm-ok="Ya, batalkan" data-confirm-icon="bi-x-circle">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Batalkan</button>
+                                        </form>
                                     @elseif ($hasWorkspace)
                                         <x-button :href="route('workspace.show', $order->id)" variant="outline-primary" size="sm" icon="bi-chat-left-text">
                                             Workspace

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Buyer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Service;
 use App\Services\MidtransPaymentService;
 
 class PaymentController extends Controller
@@ -23,6 +24,12 @@ class PaymentController extends Controller
                 ->with('status', "Pesanan {$order->invoice_no} tidak sedang menunggu pembayaran.");
         }
 
+        if (! $this->isServiceAvailable($order)) {
+            return redirect()
+                ->route('buyer.orders.index')
+                ->with('error', 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan, sehingga pembayaran tidak dapat dilanjutkan.');
+        }
+
         $order->load('servicePackage.service.seller');
 
         return view('buyer.orders.pay', compact('order'));
@@ -35,6 +42,10 @@ class PaymentController extends Controller
 
         if ($order->status !== 'pending_payment') {
             return response()->json(['message' => 'Pesanan ini tidak menunggu pembayaran.'], 422);
+        }
+
+        if (! $this->isServiceAvailable($order)) {
+            return response()->json(['message' => 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan.'], 422);
         }
 
         try {
@@ -83,11 +94,25 @@ class PaymentController extends Controller
             return redirect()->route('buyer.orders.index');
         }
 
+        if (! $this->isServiceAvailable($order)) {
+            return redirect()
+                ->route('buyer.orders.index')
+                ->with('error', 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan, sehingga pembayaran tidak dapat dilanjutkan.');
+        }
+
         $this->midtrans->simulatePaid($order);
 
         return redirect()
             ->route('workspace.show', $order->id)
             ->with('status', "Pembayaran {$order->invoice_no} disimulasikan (mode lokal). Dana masuk escrow.");
+    }
+
+    private function isServiceAvailable(Order $order): bool
+    {
+        $order->loadMissing('servicePackage');
+        $serviceId = $order->servicePackage?->service_id;
+
+        return $serviceId !== null && Service::visibleInCatalog()->whereKey($serviceId)->exists();
     }
 
     private function authorizeOrder(Order $order): void

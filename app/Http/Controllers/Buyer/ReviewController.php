@@ -13,6 +13,10 @@ class ReviewController extends Controller
 {
     public function create(Request $request, int $order = 0)
     {
+        if ($order <= 0) {
+            return redirect()->route('buyer.reviews.index');
+        }
+
         $order = Order::with(['servicePackage.service.category', 'servicePackage.service.seller', 'review'])
             ->findOrFail($order);
 

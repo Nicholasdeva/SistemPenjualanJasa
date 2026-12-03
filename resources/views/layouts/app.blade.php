@@ -47,7 +47,7 @@
         </div>
         <span class="badge {{ $roleLabel['class'] }}">{{ $roleLabel['text'] }}</span>
     </header>
-@else
+@elseif (! View::hasSection('hide_header'))
     <!-- Top Navbar (halaman publik / tanpa sidebar) -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top app-navbar {{ View::hasSection('full_width') ? 'app-navbar-flat' : '' }}">
         <div class="container-fluid px-3 px-lg-4">

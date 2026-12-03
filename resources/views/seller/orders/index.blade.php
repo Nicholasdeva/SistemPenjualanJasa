@@ -68,7 +68,9 @@
                                         <button class="btn btn-sm btn-primary">Mulai kerjakan</button>
                                     </form>
                                 @endcan
-                                <a href="{{ route('workspace.show', $order->id) }}" class="btn btn-sm btn-outline-primary">Workspace</a>
+                                @can('view', $order)
+                                    <a href="{{ route('workspace.show', $order->id) }}" class="btn btn-sm btn-outline-primary">Workspace</a>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach

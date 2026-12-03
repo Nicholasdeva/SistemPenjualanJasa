@@ -2,6 +2,7 @@
 
 @section('title', '500 Kesalahan Server')
 @section('hide_sidebar', true)
+@section('hide_header', true)
 
 @section('content')
 <div class="row justify-content-center py-5">

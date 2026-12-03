@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Buyer;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class OrderController extends Controller
 {
@@ -48,5 +49,31 @@ class OrderController extends Controller
             'filters' => self::FILTERS,
             'counts'  => $counts,
         ]);
+    }
+
+    /** Batalkan pesanan yang belum dibayar. */
+    public function cancel(Request $request, Order $order)
+    {
+        abort_unless((int) $order->buyer_id === (int) $request->user()->id, 403);
+
+        $cancelled = DB::transaction(function () use ($order) {
+            $locked = Order::whereKey($order->id)->lockForUpdate()->firstOrFail();
+
+            if (! in_array($locked->status, ['pending_payment', 'pending'], true)) {
+                return false;
+            }
+
+            $locked->status = 'cancelled';
+            $locked->save();
+            $locked->payments()->where('status', 'pending')->update(['status' => 'failed']);
+
+            return true;
+        });
+
+        if (! $cancelled) {
+            return back()->with('warning', 'Hanya pesanan yang belum dibayar yang dapat dibatalkan.');
+        }
+
+        return back()->with('status', "Pesanan {$order->invoice_no} telah dibatalkan.");
     }
 }

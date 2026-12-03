@@ -12,7 +12,7 @@ class ServicePolicy
 {
     public function create(User $user): bool
     {
-        return $user->role === 'seller';
+        return $user->isVerifiedSeller();
     }
 
     public function update(User $user, Service $service): bool

@@ -2,6 +2,7 @@
 
 @section('title', 'Akses Ditolak')
 @section('hide_sidebar', true)
+@section('hide_header', true)
 
 @section('content')
 <div class="container text-center py-5" style="max-width: 560px;">
