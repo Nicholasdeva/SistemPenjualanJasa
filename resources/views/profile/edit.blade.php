@@ -17,8 +17,8 @@
                     @csrf @method('PUT')
 
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        @if ($user->avatar_url)
-                            <img src="{{ str_starts_with($user->avatar_url, 'http') ? $user->avatar_url : asset('storage/' . $user->avatar_url) }}"
+                        @if ($avatarSrc = $user->avatarSrc())
+                            <img src="{{ $avatarSrc }}"
                                  alt="" class="rounded-circle object-fit-cover border" width="64" height="64">
                         @else
                             <span class="avatar-circle" style="width:64px;height:64px;font-size:1.5rem;">{{ strtoupper(mb_substr($user->name, 0, 1)) }}</span>

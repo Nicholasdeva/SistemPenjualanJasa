@@ -158,6 +158,15 @@ document.querySelectorAll('.pw-toggle').forEach(function (btn) {
         btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
     });
 });
+
+document.querySelectorAll('.alert[data-autohide]').forEach((el) => {
+    const ms = parseInt(el.dataset.autohide, 10);
+    if (!ms || ms <= 0) return;
+
+    setTimeout(() => {
+        bootstrap.Alert.getOrCreateInstance(el).close();
+    }, ms);
+});
 </script>
 @stack('styles')
 @stack('scripts')
