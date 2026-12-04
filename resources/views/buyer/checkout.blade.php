@@ -15,7 +15,7 @@
 </div>
 
 {{-- Hanya tampilkan alert error jika benar-benar ada error validasi form yang dikirim, bukan error status jasa --}}
-@if ($errors->any() && !$errors->has('service'))
+@if ($errors->any() && !$errors->has('service') && !$errors->has('promo_code'))
     <x-alert type="danger" title="Mohon periksa kembali isian form Anda:">
         <ul class="mb-0 ps-3">
             @foreach ($errors->all() as $error)
@@ -142,24 +142,66 @@
                         <span class="text-muted">Kuota Revisi Maksimal</span>
                         <span class="fw-medium">{{ $selectedPackage['revision_limit'] }}x Revisi</span>
                     </div>
+                    @if ($promo)
+                        <div class="d-flex justify-content-between small mb-3">
+                            <span class="text-muted">Diskon Promo <span class="font-monospace">{{ $promo->code }}</span></span>
+                            <span class="fw-medium text-success">- Rp {{ number_format($discount, 0, ',', '.') }}</span>
+                        </div>
+                    @endif
                     <div class="d-flex justify-content-between align-items-center pt-3 border-top">
                         <span class="fw-bold text-dark">Total Pembayaran</span>
-                        <span class="fs-4 fw-bold text-primary">Rp {{ number_format($totalPrice, 0, ',', '.') }}</span>
+                        <span class="text-end">
+                            @if ($promo)
+                                <span class="d-block small text-muted text-decoration-line-through">Rp {{ number_format($totalPrice, 0, ',', '.') }}</span>
+                            @endif
+                            <span class="fs-4 fw-bold text-primary">Rp {{ number_format($amountDue, 0, ',', '.') }}</span>
+                        </span>
                     </div>
                 </div>
 
-                <div class="alert alert-info small py-2 px-3 mb-3">
-                    <div class="fw-semibold"><i class="bi bi-shield-fill-check me-1"></i>Perlindungan Escrow Aktif</div>
-                    Dana sebesar <strong>Rp {{ number_format($totalPrice, 0, ',', '.') }}</strong> disimpan di rekening bersama platform dan baru diteruskan ke penjual setelah Anda menyetujui hasil kerja.
+                <div class="mb-3">
+                    <label for="promo_code" class="form-label small fw-semibold">Kode Promo (Opsional)</label>
+                    <div class="input-group">
+                        <input type="text" id="promo_code" name="promo_code" maxlength="30"
+                               value="{{ old('promo_code') }}"
+                               class="form-control text-uppercase @error('promo_code') is-invalid @enderror @if ($promo) is-valid @endif"
+                               placeholder="Masukkan kode promo">
+                        <button type="submit" class="btn btn-outline-primary"
+                                formaction="{{ route('buyer.checkout.promo') }}" formnovalidate>
+                            Terapkan
+                        </button>
+                        @error('promo_code')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        @if ($promo)
+                            <div class="valid-feedback">Hemat Rp {{ number_format($discount, 0, ',', '.') }} ({{ $promo->discountLabel() }}).</div>
+                        @endif
+                    </div>
                 </div>
 
-                <x-button type="submit" variant="primary" size="lg" icon="bi-lock-fill" class="w-100 fw-semibold">
-                    Bayar Sekarang via Escrow
-                </x-button>
+                @if ($promo && $amountDue <= 0)
+                    <div class="alert alert-success small py-2 px-3 mb-3">
+                        <div class="fw-semibold"><i class="bi bi-gift-fill me-1"></i>Gratis dengan Kode Promo</div>
+                        Seluruh harga paket ditanggung promo. Pesanan langsung lunas tanpa pembayaran, dan penjual bisa segera mulai bekerja.
+                    </div>
 
-                <div class="text-center mt-2 small text-muted">
-                    <i class="bi bi-credit-card-2-front me-1"></i>Mendukung Midtrans Snap Sandbox (QRIS, Virtual Account, E-Wallet)
-                </div>
+                    <x-button type="submit" variant="primary" size="lg" icon="bi-check-circle-fill" class="w-100 fw-semibold">
+                        Buat Pesanan Gratis
+                    </x-button>
+                @else
+                    <div class="alert alert-info small py-2 px-3 mb-3">
+                        <div class="fw-semibold"><i class="bi bi-shield-fill-check me-1"></i>Perlindungan Escrow Aktif</div>
+                        Dana sebesar <strong>Rp {{ number_format($amountDue, 0, ',', '.') }}</strong> disimpan di rekening bersama platform dan baru diteruskan ke penjual setelah Anda menyetujui hasil kerja.
+                    </div>
+
+                    <x-button type="submit" variant="primary" size="lg" icon="bi-lock-fill" class="w-100 fw-semibold">
+                        Bayar Sekarang via Escrow
+                    </x-button>
+
+                    <div class="text-center mt-2 small text-muted">
+                        <i class="bi bi-credit-card-2-front me-1"></i>Mendukung Midtrans Snap Sandbox (QRIS, Virtual Account, E-Wallet)
+                    </div>
+                @endif
             </x-card>
         </div>
     </div>

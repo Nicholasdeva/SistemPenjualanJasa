@@ -52,7 +52,7 @@ class MidtransPaymentService
             $payment = Payment::create([
                 'order_id'       => $order->id,
                 'payment_method' => 'midtrans',
-                'amount'         => $order->total_price,
+                'amount'         => $order->amountDue(),
                 'status'         => 'pending',
             ]);
             $payment->update(['midtrans_order_id' => $order->invoice_no . '-' . $payment->id]);
@@ -61,7 +61,7 @@ class MidtransPaymentService
         });
 
         $order->loadMissing('buyer', 'servicePackage.service');
-        $gross = (int) round((float) $order->total_price);
+        $gross = (int) round($order->amountDue());
 
         $params = [
             'transaction_details' => [
@@ -145,7 +145,7 @@ class MidtransPaymentService
             $payment = Payment::create([
                 'order_id'       => $order->id,
                 'payment_method' => 'simulation',
-                'amount'         => $order->total_price,
+                'amount'         => $order->amountDue(),
                 'status'         => 'pending',
             ]);
             $payment->update(['midtrans_order_id' => $order->invoice_no . '-' . $payment->id]);
@@ -155,9 +155,41 @@ class MidtransPaymentService
 
         $this->applyStatus($payment, [
             'transaction_status' => 'settlement',
-            'gross_amount'       => (string) $order->total_price,
+            'gross_amount'       => (string) $order->amountDue(),
             'transaction_id'     => 'SIM-' . $payment->id,
             'payment_type'       => 'simulation',
+        ]);
+
+        return $payment->fresh();
+    }
+
+    /**
+     * Pesanan dengan tagihan Rp 0 (promo menutup seluruh harga): langsung lunas tanpa Midtrans,
+     * lewat jalur yang sama dengan pembayaran asli (escrow + workspace).
+     */
+    public function settleFree(Order $order): Payment
+    {
+        if ($order->amountDue() > 0) {
+            throw new RuntimeException('Pesanan ini masih memiliki tagihan.');
+        }
+
+        $payment = DB::transaction(function () use ($order) {
+            $payment = Payment::create([
+                'order_id'       => $order->id,
+                'payment_method' => 'promo',
+                'amount'         => 0,
+                'status'         => 'pending',
+            ]);
+            $payment->update(['midtrans_order_id' => $order->invoice_no . '-' . $payment->id]);
+
+            return $payment;
+        });
+
+        $this->applyStatus($payment, [
+            'transaction_status' => 'settlement',
+            'gross_amount'       => '0',
+            'transaction_id'     => 'PROMO-' . $payment->id,
+            'payment_type'       => 'promo',
         ]);
 
         return $payment->fresh();
@@ -167,13 +199,13 @@ class MidtransPaymentService
     {
         $order = $payment->order;
 
-        // Nominal harus sama dengan orders.total_price.
+        // Nominal harus sama dengan tagihan pesanan (harga paket - potongan promo).
         $gross = (int) round((float) ($data['gross_amount'] ?? 0));
-        if ($gross !== (int) round((float) $order->total_price)) {
+        if ($gross !== (int) round($order->amountDue())) {
             Log::warning('Midtrans: nominal tidak cocok', [
                 'payment_id' => $payment->id,
                 'diterima'   => $gross,
-                'seharusnya' => $order->total_price,
+                'seharusnya' => $order->amountDue(),
             ]);
 
             return 'amount_mismatch';

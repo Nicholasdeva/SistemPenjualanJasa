@@ -76,7 +76,7 @@
                                 </div>
                             </td>
                             <td class="small">{{ $order->servicePackage->service->seller->name ?? '-' }}</td>
-                            <td class="fw-medium text-nowrap">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                            <td class="fw-medium text-nowrap">Rp {{ number_format($order->amountDue(), 0, ',', '.') }}</td>
                             <td><x-status-badge :status="$order->status" /></td>
                             <td class="small text-nowrap {{ $isOverdue ? 'text-danger fw-semibold' : 'text-secondary' }}">
                                 @if ($order->deadline_at)
@@ -105,6 +105,12 @@
                                     @elseif ($hasWorkspace)
                                         <x-button :href="route('workspace.show', $order->id)" variant="outline-primary" size="sm" icon="bi-chat-left-text">
                                             Workspace
+                                        </x-button>
+                                    @endif
+
+                                    @if ($order->has_receipt)
+                                        <x-button :href="route('buyer.orders.receipt', $order->id)" variant="outline-secondary" size="sm" icon="bi-receipt">
+                                            Kuitansi
                                         </x-button>
                                     @endif
 

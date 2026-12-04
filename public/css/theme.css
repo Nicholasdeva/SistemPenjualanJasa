@@ -232,6 +232,8 @@ a { text-underline-offset: 3px; }
     color: var(--ink);
     transition: border-color .15s, box-shadow .15s;
 }
+/* Sisakan ruang kanan untuk ikon panah dropdown (padding di atas menimpa milik Bootstrap). */
+.form-select { padding-right: 2.25rem; background-position: right .75rem center; }
 .form-control::placeholder { color: #a0aabb; }
 .form-control:focus, .form-select:focus {
     border-color: #2563eb;

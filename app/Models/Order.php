@@ -39,6 +39,8 @@ class Order extends Model
         'platform_fee',
         'deadline_at',
         'seller_id',
+        'promo_code_id',
+        'discount_amount',
     ];
 
     protected function casts(): array
@@ -46,6 +48,7 @@ class Order extends Model
         return [
             'total_price'    => 'decimal:2',
             'platform_fee'   => 'decimal:2',
+            'discount_amount' => 'decimal:2',
             'deadline_at'    => 'datetime',
             'revision_count' => 'integer',
         ];
@@ -84,6 +87,19 @@ class Order extends Model
     public function dispute(): HasOne
     {
         return $this->hasOne(Dispute::class);
+    }
+
+    public function promoCode(): BelongsTo
+    {
+        return $this->belongsTo(PromoCode::class);
+    }
+
+    /**
+     * total_price dikurangi diskon.
+     */
+    public function amountDue(): float
+    {
+        return max(0, round((float) $this->total_price - (float) $this->discount_amount, 2));
     }
 
     public function seller(): BelongsTo

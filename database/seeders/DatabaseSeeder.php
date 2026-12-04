@@ -82,5 +82,8 @@ class DatabaseSeeder extends Seeder
 
         // Akun demo siap tes: admin@gmail.com, penjual@gmail.com, pembeli@gmail.com (password: 123)
         $this->call(DemoSeeder::class);
+
+        // Data aktivitas besar 6 bulan terakhir (akun @demo.test, password: 123)
+        $this->call(ActivitySeeder::class);
     }
 }

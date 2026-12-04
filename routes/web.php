@@ -31,7 +31,7 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'role:buyer,seller,admin'])->group(function () {
     Route::get('profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::put('profile/password', [\App\Http\Controllers\ProfileController::class, 'updatePassword'])->name('profile.password');
@@ -55,6 +55,7 @@ Route::middleware(['auth', 'role:buyer'])
     ->group(function () {
         Route::get('dashboard', [Buyer\DashboardController::class, 'index'])->name('dashboard');
         Route::get('orders', [Buyer\OrderController::class, 'index'])->name('orders.index');
+        Route::get('orders/{order}/receipt', [Buyer\ReceiptController::class, 'show'])->name('orders.receipt');
 
         Route::get('payments', [Buyer\OrderListController::class, 'pendingPayments'])->name('payments.index');
         Route::get('reviews', [Buyer\OrderListController::class, 'reviewable'])->name('reviews.index');
@@ -63,6 +64,7 @@ Route::middleware(['auth', 'role:buyer'])
 
         Route::get('checkout/{package}', [Buyer\CheckoutController::class, 'show'])->name('checkout');
         Route::post('checkout', [Buyer\CheckoutController::class, 'store'])->name('checkout.store');
+        Route::post('checkout/promo', [Buyer\CheckoutController::class, 'applyPromo'])->name('checkout.promo');
 
         Route::get('orders/{order}/pay', [PaymentController::class, 'pay'])->name('orders.pay');
         Route::post('orders/{order}/snap-token', [PaymentController::class, 'snapToken'])->name('orders.snap-token');
@@ -120,6 +122,13 @@ Route::middleware(['auth', 'role:admin'])
         Route::patch('sellers/{user}/unverify', [Admin\SellerController::class, 'unverify'])->name('sellers.unverify');
 
         Route::patch('sellers/{user}/unblock', [Admin\SellerController::class, 'unblock'])->name('sellers.unblock');
+
+        Route::resource('users', Admin\UserController::class)->except(['show']);
+        Route::patch('users/{user}/deactivate', [Admin\UserController::class, 'deactivate'])->name('users.deactivate');
+        Route::patch('users/{user}/activate', [Admin\UserController::class, 'activate'])->name('users.activate');
+
+        Route::resource('promos', Admin\PromoCodeController::class)->except(['show']);
+        Route::patch('promos/{promo}/toggle', [Admin\PromoCodeController::class, 'toggle'])->name('promos.toggle');
 
         Route::get('cashflow', [Admin\CashFlowController::class, 'index'])->name('cashflow.index');
 

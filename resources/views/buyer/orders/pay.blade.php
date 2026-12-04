@@ -33,9 +33,19 @@
 
     <div class="col-lg-5">
         <x-card title="Pembayaran" icon="bi-credit-card">
+            @if ((float) $order->discount_amount > 0)
+                <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-muted">Harga Paket</span>
+                    <span class="fw-medium">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-3">
+                    <span class="text-muted">Diskon Promo @if ($order->promoCode)<span class="font-monospace">{{ $order->promoCode->code }}</span>@endif</span>
+                    <span class="fw-medium text-success">- Rp {{ number_format($order->discount_amount, 0, ',', '.') }}</span>
+                </div>
+            @endif
             <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                 <span class="fw-bold text-dark">Total Pembayaran</span>
-                <span class="fs-4 fw-bold text-primary">Rp {{ number_format($order->total_price, 0, ',', '.') }}</span>
+                <span class="fs-4 fw-bold text-primary">Rp {{ number_format($order->amountDue(), 0, ',', '.') }}</span>
             </div>
 
             <div class="alert alert-info small py-2 px-3">

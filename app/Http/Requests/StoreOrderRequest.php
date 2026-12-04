@@ -20,6 +20,7 @@ class StoreOrderRequest extends FormRequest
             'service_package_id' => ['required', 'integer', 'exists:service_packages,id'],
             'project_brief'      => ['required', 'string', 'min:20', 'max:5000'],
             'reference_link'     => ['nullable', 'url', 'max:500'],
+            'promo_code'         => ['nullable', 'string', 'max:30'],
         ];
     }
 

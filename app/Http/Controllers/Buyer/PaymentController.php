@@ -30,6 +30,15 @@ class PaymentController extends Controller
                 ->with('error', 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan, sehingga pembayaran tidak dapat dilanjutkan.');
         }
 
+        // Tagihan Rp 0 (lunas penuh dengan promo): selesaikan tanpa Midtrans.
+        if ($order->amountDue() <= 0) {
+            $this->midtrans->settleFree($order);
+
+            return redirect()
+                ->route('workspace.show', $order->id)
+                ->with('status', "Pesanan {$order->invoice_no} lunas dengan kode promo.");
+        }
+
         $order->load('servicePackage.service.seller');
 
         return view('buyer.orders.pay', compact('order'));
@@ -46,6 +55,10 @@ class PaymentController extends Controller
 
         if (! $this->isServiceAvailable($order)) {
             return response()->json(['message' => 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan.'], 422);
+        }
+
+        if ($order->amountDue() <= 0) {
+            return response()->json(['message' => 'Pesanan ini tidak memerlukan pembayaran.'], 422);
         }
 
         try {
@@ -100,7 +113,11 @@ class PaymentController extends Controller
                 ->with('error', 'Jasa ini sudah tidak tersedia atau penjual sedang dinonaktifkan, sehingga pembayaran tidak dapat dilanjutkan.');
         }
 
-        $this->midtrans->simulatePaid($order);
+        if ($order->amountDue() <= 0) {
+            $this->midtrans->settleFree($order);
+        } else {
+            $this->midtrans->simulatePaid($order);
+        }
 
         return redirect()
             ->route('workspace.show', $order->id)

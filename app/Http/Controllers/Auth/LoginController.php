@@ -24,7 +24,7 @@ class LoginController extends Controller
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
-                return back()->withErrors(['email' => 'Akun ini diblokir oleh admin.'])->onlyInput('email');
+                return back()->withErrors(['email' => 'Akun Anda dinonaktifkan oleh admin. Hubungi admin untuk informasi lebih lanjut.'])->onlyInput('email');
             }
 
             $request->session()->regenerate();

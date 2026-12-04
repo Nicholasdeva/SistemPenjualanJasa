@@ -35,6 +35,7 @@ class OrderController extends Controller
 
         $orders = (clone $base)
             ->with(['servicePackage.service.seller:id,name', 'review'])
+            ->withExists(['payments as has_receipt' => fn ($q) => $q->whereNotNull('paid_at')])
             ->when($filter === 'pending_payment', fn ($q) => $q->whereIn('status', ['pending_payment', 'pending']))
             ->when($filter === 'active', fn ($q) => $q->whereIn('status', ['paid', 'in_progress', 'delivered', 'revision']))
             ->when($filter === 'completed', fn ($q) => $q->where('status', 'completed'))

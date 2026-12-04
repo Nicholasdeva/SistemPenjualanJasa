@@ -8,9 +8,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
-    /**
-     * Pemakaian: role:seller atau role:buyer,seller
-     */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
@@ -20,9 +17,8 @@ class CheckRole
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return redirect()->route('login')->withErrors(['email' => 'Akun ini diblokir oleh admin.']);
+            return redirect()->route('login')->withErrors(['email' => 'Akun Anda dinonaktifkan oleh admin. Hubungi admin untuk informasi lebih lanjut.']);
         }
-
         if ($user && in_array($user->role, $roles, true)) {
             return $next($request);
         }

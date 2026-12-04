@@ -5,10 +5,14 @@ namespace App\Http\Controllers\Buyer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
 use App\Models\Order;
+use App\Models\PromoCode;
 use App\Models\Review;
 use App\Models\Service;
 use App\Models\ServicePackage;
+use App\Services\MidtransPaymentService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
 {
@@ -40,6 +44,16 @@ class CheckoutController extends Controller
         $totalPrice  = $selectedPackage['price'];
         $platformFee = (int) round($totalPrice * self::PLATFORM_FEE_RATE);
 
+        // Kode promo yang sudah diterapkan lewat tombol "Terapkan" (dibawa sebagai old input).
+        $promo      = null;
+        $discount   = 0;
+        $promoInput = PromoCode::findByCode(old('promo_code'));
+        if ($promoInput && $promoInput->rejectionReason(auth()->user(), $totalPrice) === null) {
+            $promo    = $promoInput;
+            $discount = $promo->discountFor($totalPrice);
+        }
+        $amountDue = $totalPrice - $discount;
+
         $service = [
             'id'          => $serviceModel->id,
             'title'       => $serviceModel->title,
@@ -55,11 +69,39 @@ class CheckoutController extends Controller
             'packages',
             'selectedPackage',
             'platformFee',
-            'totalPrice'
+            'totalPrice',
+            'promo',
+            'discount',
+            'amountDue'
         ));
     }
 
-    public function store(StoreOrderRequest $request)
+    /** Tombol "Terapkan" kode promo: cek kode lalu kembali ke checkout dengan isian form tetap. */
+    public function applyPromo(Request $request)
+    {
+        $request->validate([
+            'service_package_id' => ['required', 'integer', 'exists:service_packages,id'],
+            'promo_code'         => ['required', 'string', 'max:30'],
+        ], [
+            'promo_code.required' => 'Masukkan kode promo terlebih dahulu.',
+        ]);
+
+        $package = ServicePackage::findOrFail($request->integer('service_package_id'));
+        $back    = redirect()->route('buyer.checkout', $package->id)->withInput();
+
+        $promo = PromoCode::findByCode($request->input('promo_code'));
+        if (! $promo) {
+            return $back->withErrors(['promo_code' => 'Kode promo tidak ditemukan.']);
+        }
+
+        if ($reason = $promo->rejectionReason($request->user(), (float) $package->price)) {
+            return $back->withErrors(['promo_code' => $reason]);
+        }
+
+        return $back->with('success', "Kode promo {$promo->code} berhasil diterapkan.");
+    }
+
+    public function store(StoreOrderRequest $request, MidtransPaymentService $payments)
     {
         $package = ServicePackage::findOrFail($request->integer('service_package_id'));
 
@@ -69,7 +111,26 @@ class CheckoutController extends Controller
         }
 
         $order = DB::transaction(function () use ($request, $package, $brief) {
-            $price = (float) $package->price;
+            $price    = (float) $package->price;
+            $promo    = null;
+            $discount = 0;
+
+            if ($request->filled('promo_code')) {
+                // Kunci baris promo agar kuota tidak terlampaui saat dipakai bersamaan.
+                $promo = PromoCode::where('code', strtoupper(trim($request->input('promo_code'))))
+                    ->lockForUpdate()
+                    ->first();
+
+                $reason = $promo
+                    ? $promo->rejectionReason($request->user(), $price)
+                    : 'Kode promo tidak ditemukan.';
+
+                if ($reason) {
+                    throw ValidationException::withMessages(['promo_code' => $reason]);
+                }
+
+                $discount = $promo->discountFor($price);
+            }
 
             return Order::create([
                 'invoice_no'         => $this->generateInvoiceNo(),
@@ -80,10 +141,21 @@ class CheckoutController extends Controller
                 'total_price'        => $price,
                 'platform_fee'       => round($price * self::PLATFORM_FEE_RATE, 2),
                 'deadline_at'        => null,
+                'promo_code_id'      => $promo?->id,
+                'discount_amount'    => $discount,
             ]);
         });
 
+        // Promo menutup seluruh harga: tidak perlu ke Midtrans, pesanan langsung lunas.
+        if ($order->amountDue() <= 0) {
+            $payments->settleFree($order);
+
             return redirect()
+                ->route('workspace.show', $order->id)
+                ->with('status', "Pesanan {$order->invoice_no} dibuat dan lunas dengan kode promo. Penjual sudah bisa mulai bekerja.");
+        }
+
+        return redirect()
             ->route('buyer.orders.pay', $order->id)
             ->with('status', "Pesanan {$order->invoice_no} dibuat. Silakan selesaikan pembayaran.");
     }

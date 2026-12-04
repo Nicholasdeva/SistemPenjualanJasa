@@ -49,7 +49,7 @@
                                 </div>
                             </td>
                             <td class="small">{{ $order->servicePackage->service->seller->name ?? '-' }}</td>
-                            <td class="fw-medium">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                            <td class="fw-medium">Rp {{ number_format($order->amountDue(), 0, ',', '.') }}</td>
                             <td><x-status-badge :status="$order->status" /></td>
                             <td class="text-end">
                                 {{-- Sementara simulasi bayar. Diganti popup Midtrans Snap di langkah berikutnya. --}}

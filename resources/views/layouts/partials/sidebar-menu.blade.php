@@ -110,6 +110,14 @@
             <i class="bi bi-patch-check"></i>
             <span>Verifikasi Penjual</span>
         </a>
+        <a class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+            <i class="bi bi-people"></i>
+            <span>Kelola User</span>
+        </a>
+        <a class="nav-link {{ request()->is('admin/promos*') ? 'active' : '' }}" href="{{ route('admin.promos.index') }}">
+            <i class="bi bi-ticket-perforated"></i>
+            <span>Kode Promo</span>
+        </a>
         <a class="nav-link {{ request()->is('admin/categories*') ? 'active' : '' }}" href="{{ Route::has('admin.categories.index') ? route('admin.categories.index') : url('/admin/categories') }}">
             <i class="bi bi-tags"></i>
             <span>Kelola Kategori</span>
