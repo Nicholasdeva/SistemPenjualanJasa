@@ -75,7 +75,11 @@
                         @endif
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <span class="avatar-circle">{{ strtoupper(substr($currentUser->name, 0, 1)) }}</span>
+                                @if ($avatarSrc = $currentUser->avatarSrc())
+                                    <img src="{{ $avatarSrc }}" alt="{{ $currentUser->name }}" class="rounded-circle object-fit-cover border flex-shrink-0" width="34" height="34">
+                                @else
+                                    <span class="avatar-circle">{{ strtoupper(mb_substr($currentUser->name, 0, 1)) }}</span>
+                                @endif
                                 <span>{{ $currentUser->name }}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
@@ -257,6 +261,15 @@
         form.requestSubmit ? form.requestSubmit(submitter) : form.submit();
     });
 })();
+
+document.querySelectorAll('.alert[data-autohide]').forEach((el) => {
+    const ms = parseInt(el.dataset.autohide, 10);
+    if (!ms || ms <= 0) return;
+
+    setTimeout(() => {
+        bootstrap.Alert.getOrCreateInstance(el).close();
+    }, ms);
+});
 </script>
 @stack('scripts')
 </body>

@@ -42,6 +42,17 @@ class User extends Authenticatable
             && filled($profile->bank_account);
     }
 
+    public function avatarSrc(): ?string
+    {
+        if (! $this->avatar_url) {
+            return null;
+        }
+
+        return str_starts_with($this->avatar_url, 'http')
+            ? $this->avatar_url
+            : asset('storage/' . ltrim($this->avatar_url, '/'));
+    }
+
     public function services()
     {
         return $this->hasMany(Service::class, 'seller_id');
