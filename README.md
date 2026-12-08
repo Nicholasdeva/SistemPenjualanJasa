@@ -153,6 +153,19 @@ Ditampilkan saat tabel atau daftar belum memiliki data.
 
 ---
 
+## Fitur Tambahan: Kode Promo, Struk & Manajemen User
+
+| Fitur | Route Name | URL |
+| :--- | :--- | :--- |
+| Terapkan Kode Promo (Checkout) | `buyer.checkout.promo` | `POST /buyer/checkout/promo` |
+| Struk Pembayaran | `buyer.orders.receipt` | `/buyer/orders/{order}/receipt` |
+| Kelola Kode Promo | `admin.promos.*` | `/admin/promos` |
+| Aktif/Nonaktifkan Promo | `admin.promos.toggle` | `PATCH /admin/promos/{promo}/toggle` |
+| Kelola User | `admin.users.*` | `/admin/users` |
+| Aktif/Nonaktifkan User | `admin.users.activate` / `admin.users.deactivate` | `PATCH /admin/users/{user}/(activate\|deactivate)` |
+
+---
+
 ## Akun Uji Coba Seeder (`php artisan migrate:fresh --seed`)
 
 | Peran | Email | Password |
