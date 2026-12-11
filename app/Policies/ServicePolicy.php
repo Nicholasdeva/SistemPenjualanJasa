@@ -17,11 +17,11 @@ class ServicePolicy
 
     public function update(User $user, Service $service): bool
     {
-        return $user->id === $service->seller_id;
+        return (int) $user->id === (int) $service->seller_id;
     }
 
     public function delete(User $user, Service $service): bool
     {
-        return $user->id === $service->seller_id;
+        return (int) $user->id === (int) $service->seller_id;
     }
 }

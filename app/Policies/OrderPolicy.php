@@ -16,7 +16,7 @@ class OrderPolicy
         $hasWorkspace = in_array($order->status, Order::WORKSPACE_STATUSES, true)
             || ($order->status === 'cancelled' && $order->workspace()->exists());
 
-        return $hasWorkspace && ($user->id === $order->buyer_id || $this->isSeller($user, $order));
+        return $hasWorkspace && ((int) $user->id === (int) $order->buyer_id || $this->isSeller($user, $order));
     }
 
     /**
@@ -31,6 +31,6 @@ class OrderPolicy
     {
         $order->loadMissing('servicePackage.service');
 
-        return $user->id === $order->servicePackage?->service?->seller_id;
+        return (int) $user->id === (int) ($order->servicePackage?->service?->seller_id ?? 0);
     }
 }
