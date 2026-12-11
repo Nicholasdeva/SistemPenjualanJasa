@@ -6,6 +6,7 @@ use App\Models\Review;
 use App\Models\SellerProfile;
 use App\Models\Service;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Throwable;
@@ -25,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         // Proyek memakai Bootstrap 5; tampilan pagination bawaan Laravel (Tailwind) membuat ikon panah raksasa.
         Paginator::useBootstrapFive();
 

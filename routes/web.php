@@ -5,6 +5,7 @@ use App\Http\Controllers\Buyer;
 use App\Http\Controllers\Seller;
 use App\Http\Controllers\Shared\WorkspaceController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -17,6 +18,15 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('catalog', [CatalogController::class, 'index'])->name('catalog');
 Route::get('catalog/{service}', [CatalogController::class, 'show'])->name('catalog.show');
 Route::post('midtrans/notification', [MidtransWebhookController::class, 'handle'])->name('midtrans.notification');
+
+Route::get('storage/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+
+    $disk = Storage::disk('public');
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*')->name('storage.local');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
